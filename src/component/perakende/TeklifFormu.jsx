@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Paper, Typography, TextField, Button, Alert, Checkbox, FormControlLabel, Box } from "@mui/material";
 import { WhatsApp } from "@mui/icons-material";
 
@@ -7,6 +7,7 @@ import { createRequestKey, PRIVACY_VERSION, safePagePath, saveLead } from "../..
 import { campaignSource, readConsent, trackSavedLead } from "../../lib/measurement";
 
 export default function TeklifFormu({ initialService = "", introduction }) {
+  const [ready, setReady] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -14,9 +15,13 @@ export default function TeklifFormu({ initialService = "", introduction }) {
   const submitting = useRef(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
 
+  useEffect(() => {
+    setReady(true);
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (submitting.current || result) return;
+    if (!ready || submitting.current || result) return;
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
     const data = Object.fromEntries(new FormData(form));
@@ -51,6 +56,7 @@ export default function TeklifFormu({ initialService = "", introduction }) {
     <Paper
       component="form"
       id="teklif-formu"
+      method="post"
       onSubmit={handleSubmit}
       onChange={() => { if (!submitting.current && !result) { requestKey.current = null; setError(""); } }}
       aria-label="Teklif talep formu"
@@ -74,7 +80,10 @@ export default function TeklifFormu({ initialService = "", introduction }) {
       <Typography variant="body2" sx={{ mb: 3, color: "#546E7A" }}>
         {introduction || "Bilgilerinizi bırakın, teklif için sizi arayalım."}
       </Typography>
-      <Box component="fieldset" disabled={pending || Boolean(result)} sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
+      <noscript>
+        <p>Teklif almak için <a href="tel:+903123955603">0312 395 56 03</a> numarasından bizi arayabilirsiniz.</p>
+      </noscript>
+      <Box component="fieldset" disabled={!ready || pending || Boolean(result)} sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
       <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1 }} />
       <TextField
         fullWidth

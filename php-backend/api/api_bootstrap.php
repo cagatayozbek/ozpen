@@ -10,6 +10,9 @@ $allowedOrigins = defined('ALLOWED_ORIGINS')
         'http://localhost:3000',
         'http://localhost:4173',
     ];
+if (getenv('OZPEN_DEV') === '1') {
+    $allowedOrigins = array_merge($allowedOrigins, ['http://localhost:4321', 'http://127.0.0.1:4321']);
+}
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
 if ($origin && in_array($origin, $allowedOrigins, true)) {

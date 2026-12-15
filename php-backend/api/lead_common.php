@@ -26,7 +26,9 @@ function lead_json($payload, $code = 200) {
 
 function lead_body() {
     $origins = ['https://ozpenpvc.com.tr', 'https://www.ozpenpvc.com.tr'];
-    if (getenv('OZPEN_DEV') === '1') $origins[] = 'http://localhost:3000';
+    if (getenv('OZPEN_DEV') === '1') {
+        $origins = array_merge($origins, ['http://localhost:4321', 'http://127.0.0.1:4321', 'http://localhost:3000']);
+    }
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     if ($origin && !in_array($origin, $origins, true)) lead_json(['success' => false, 'message' => 'Geçersiz kaynak.'], 403);
     if ($origin) {

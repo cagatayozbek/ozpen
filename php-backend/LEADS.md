@@ -46,10 +46,10 @@ OZPEN_DB_HOST=127.0.0.1 OZPEN_DB_PORT=3307 OZPEN_DB_NAME=ozpen_leads_dev OZPEN_D
 BROWSER=none npm start
 ```
 
-CRA geliştirme sunucusu `/php-backend` isteklerini yerel PHP sunucusuna yönlendirir (`src/setupProxy.js`). Bu proxy üretim build'ine dahil değildir. Yerel MySQL/PHP işlemleri durdurulursa form hata verir, başarı göstermez.
+Astro geliştirme sunucusunu `http://localhost:4321` adresinde açın. `astro.config.mjs` içindeki proxy `/php-backend` isteklerini yerel PHP sunucusuna yönlendirir. Bu proxy üretim build'ine dahil değildir. Yerel MariaDB/PHP işlemleri durdurulursa form hata verir.
 
 ```sh
-CI=true npm test -- --watchAll=false --runInBand
+npm test
 python3 php-backend/tests/leads_integration.py
 npm run build
 ```

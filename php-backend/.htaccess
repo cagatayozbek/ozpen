@@ -4,6 +4,11 @@
     Deny from all
 </Files>
 
+# Önceki dağıtımlardan kalmış teşhis dosyalarına erişimi kapat.
+<FilesMatch "^(?:test\.php|test\.html|test2\.php)$">
+    Require all denied
+</FilesMatch>
+
 # CORS headers
 <IfModule mod_headers.c>
     SetEnvIfNoCase Origin "^https?://(www\.)?ozpenpvc\.com\.tr$" ORIGIN_OK=$0

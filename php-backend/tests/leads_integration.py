@@ -16,7 +16,7 @@ DB = 'ozpen_leads_dev'
 def sql(query):
     return subprocess.check_output(['mariadb', '--socket=' + SOCKET, '-u', 'root', '-N', DB, '-e', query], text=True).strip()
 
-def request(path, data=None, origin='http://localhost:3000', headers=None, raw=None):
+def request(path, data=None, origin='http://localhost:4321', headers=None, raw=None):
     body = raw if raw is not None else (json.dumps(data).encode() if data is not None else None)
     req = urllib.request.Request(BASE + path, data=body, headers={'Content-Type':'application/json', 'Origin':origin, **(headers or {})})
     try:

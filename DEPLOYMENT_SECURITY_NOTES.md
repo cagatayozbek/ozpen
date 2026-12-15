@@ -7,3 +7,4 @@ Bu proje canlıya alınırken aşağıdaki adımlar tamamlanmadan güvenlik işi
 3. Eski admin şifresi ve canlı veritabanı şifreleri deployment sırasında döndürülmelidir.
 4. `ALLOWED_ORIGINS` production ortamında yalnızca `https://ozpenpvc.com.tr` ve `https://www.ozpenpvc.com.tr` alan adlarını içermelidir.
 5. `php-backend/uploads/` klasörü web sunucusu kullanıcısının yazabileceği en dar izinle oluşturulmalı; `0777` kullanılmamalıdır.
+6. Önceki dağıtımlardan kalan `php-backend/test.php`, `php-backend/test.html` ve `php-backend/admin/test2.php` dosyalarını sunucudan kaldırın ve güncel `php-backend/.htaccess` dosyasını yayınlayın.

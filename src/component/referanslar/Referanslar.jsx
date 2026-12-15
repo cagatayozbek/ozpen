@@ -3,7 +3,9 @@ import Hero from "../hero/Hero";
 import hero from "../../assets/ozpen-on.jpeg";
 import { motion } from "framer-motion";
 import "../../site/motion.js";
+import { API_BASE } from "../../lib/leads";
 import {
+  Alert,
   Container,
   Typography,
   Box,
@@ -92,27 +94,30 @@ const sabitReferanslar = [
 
 export default function Referanslar() {
   const [referanslar, setReferanslar] = useState(sabitReferanslar);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
-    // API'den yeni referansları çek
-    fetch("https://ozpenpvc.com.tr/php-backend/api/references.php")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.data) {
-          // API verilerini formatla
-          const yeniReferanslar = data.data.map((item) => ({
-            id: item.id,
-            title: item.title,
-            logo: item.image, // API'deki image alanını logo olarak kullan
-            description: item.description,
-            location: item.location,
-          }));
-
-          // Sabit ve yeni referansları birleştir (Yeniler üstte olsun istersen sırayı değiştir)
-          setReferanslar([...yeniReferanslar, ...sabitReferanslar]);
-        }
+    const controller = new AbortController();
+    fetch(`${API_BASE}/references.php`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Referans API: ${response.status}`);
+        return response.json();
       })
-      .catch((err) => console.error("Referans yükleme hatası:", err));
+      .then((data) => {
+        if (!data.success || !Array.isArray(data.data)) throw new Error("Geçersiz referans yanıtı");
+        const yeniReferanslar = data.data.map((item) => ({
+          id: item.id,
+          title: item.title,
+          logo: item.image,
+          description: item.description,
+          location: item.location,
+        }));
+        setReferanslar([...yeniReferanslar, ...sabitReferanslar]);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      })
+    return () => controller.abort();
   }, []);
 
   const containerVariants = {
@@ -180,6 +185,7 @@ export default function Referanslar() {
           </Typography>
         </Box>
 
+        {loadFailed && <Alert severity="warning" sx={{ mb: 3 }}>Güncel referanslar yüklenemedi. Aşağıda kayıtlı referansları görebilirsiniz.</Alert>}
         <motion.div
           variants={containerVariants}
           initial="hidden"
