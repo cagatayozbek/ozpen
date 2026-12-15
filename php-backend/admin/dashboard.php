@@ -119,6 +119,7 @@ $result = $conn->query($sql);
 <body>
     <div class="header">
         <h1>📊 Referans Yönetimi</h1>
+        <a href="leads.php" class="btn btn-primary">Teklif Talepleri</a>
         <a href="logout.php" class="btn btn-danger">Çıkış</a>
     </div>
 

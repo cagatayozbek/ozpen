@@ -25,3 +25,9 @@ yarn-error.log*
 
 # Backend Config
 php-backend/config.php
+
+# Astro
+.astro/
+
+# Claude Code local config
+.claude/
