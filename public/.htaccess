@@ -1,7 +1,7 @@
 # Astro statik çıktısı: her sayfa /yol.html dosyası olarak üretilir.
 Options -MultiViews
 DirectorySlash Off
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
@@ -28,7 +28,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
-  # Sondaki eğik çizgiyi kaldır (kök hariç)
+  # PHP dizinlerinin index.php girişleri için sondaki eğik çizgiyi koru.
+  RewriteCond %{REQUEST_URI} ^/php-backend(?:/|$)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+  # Statik sayfalarda sondaki eğik çizgiyi kaldır (kök hariç).
   RewriteCond %{REQUEST_URI} !^/php-backend/
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
