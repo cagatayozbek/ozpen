@@ -1,5 +1,4 @@
 import React from "react";
-import SEO from "../../../SEO";
 
 import logo from "../assets/surme/slide1.png";
 import background from "./assets/comfort-plus-bg2.jpg";
@@ -17,10 +16,6 @@ export default function ComfortSlide() {
         paddingBottom: "100px",
       }}
     >
-      <SEO 
-        title="Comfort Slide | Winsa Ankara" 
-        description="Winsa Comfort Slide sürme sistemleri ile mekanlarınıza ferahlık katın. Ankara Özpen PVC." 
-      />
       <TeknikComponent
         title="Comfort Slide"
         logo={logo}

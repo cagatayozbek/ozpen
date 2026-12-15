@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import {
   AppBar,
   Toolbar,
@@ -429,11 +429,6 @@ export default function Header() {
       >
         {drawer}
       </Drawer>
-
-      {/* Outlet içerik bölgesi */}
-      <div>
-        <Outlet />
-      </div>
     </>
   );
 }

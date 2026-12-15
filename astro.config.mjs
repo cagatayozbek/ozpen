@@ -37,11 +37,11 @@ function imageUrlImports() {
   };
 }
 
-const SSR_BUNDLED_ALL = ["cookie", /^@mui\//, "react-bootstrap", /^@restart\//, "react-icons", "react-countup", "react-parallax", "react-owl-carousel", "react-youtube"];
+const SSR_BUNDLED_ALL = ["cookie", /^@mui\//, "react-bootstrap", /^@restart\//, "react-icons", "react-countup", "react-youtube"];
 // Yalnızca CJS yayınlanan paketler. Build'de Rolldown bunları paketleyebiliyor,
 // ama `astro dev`de Vite paketlenen modülü ESM gibi çalıştırdığı için
 // "exports is not defined" hatası veriyor; dev'de Node'a bırak.
-const SSR_CJS_ONLY = ["react-countup", "react-parallax", "react-owl-carousel"];
+const SSR_CJS_ONLY = ["react-countup"];
 const isDev = process.argv.includes("dev");
 const SSR_BUNDLED = isDev
   ? SSR_BUNDLED_ALL.filter((dep) => !SSR_CJS_ONLY.includes(dep))

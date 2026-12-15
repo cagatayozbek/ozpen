@@ -1,20 +1,13 @@
 import React from "react";
 
-import "./CamBalkon.css";
 import "./sistemComponent.css";
 
 import CamBalkonCardComponent from "./detay/components/CamBalkonCardComponent";
-import SEO from "../../SEO";
 
 const CamBalkon = ({ heading = "h2" }) => {
   const Heading = heading;
   return (
     <>
-      <SEO
-        title="Cam Balkon Sistemleri | Winsa"
-        description="Winsa cam balkon sistemleri. Katlanır, sürme ve küpeşte sistemleri. Veranda, Vela, Camekan, Teras modelleriyle balkonunuzu yaşam alanına dönüştürün."
-        keywords="cam balkon, katlanır cam balkon, sürme cam balkon, vela, veranda, camekan, teras sistem"
-      />
       <Heading className="sistem-title" style={{ marginTop: 60, marginBottom: 0 }}>
         Cam Balkon <span className="highlight">Sistemleri</span>
       </Heading>

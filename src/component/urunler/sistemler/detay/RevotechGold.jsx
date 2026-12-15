@@ -1,5 +1,4 @@
 import React from "react";
-import SEO from "../../../SEO";
 import logo from "../assets/revotechgoldpng_27-10-2020_11-26-33.png";
 import background from "../../../../assets/1logo.png";
 import TeknikComponent from "./components/TeknikComponent";
@@ -17,10 +16,6 @@ export default function RevotechGold() {
         paddingBottom: "100px",
       }}
     >
-      <SEO 
-        title="Revotech Gold | Winsa Ankara" 
-        description="Winsa Revotech Gold serisi ile estetik ve performansı bir arada yaşayın. Ankara'nın lider Winsa bayisi Özpen PVC." 
-      />
       <TeknikComponent
         title="Revotech Gold"
         logo={logo}

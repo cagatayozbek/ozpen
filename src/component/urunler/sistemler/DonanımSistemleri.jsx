@@ -1,6 +1,5 @@
 import React from "react";
 import SistemComponent from "./SistemComponent";
-import SEO from "../../SEO";
 import img1 from "./assets/acilim.jpg";
 import img2 from "./assets/kol/beyaz-kol.png";
 import img3 from "./assets/kol/gumus-kol.png";
@@ -9,11 +8,6 @@ import img4 from "./assets/kol/metalikantrasit-kol.png";
 export default function DonanımSistemleri({ heading }) {
   return (
     <>
-      <SEO
-        title="Donanım Sistemleri | Açılım Seçenekleri"
-        description="Winsa pencere ve kapı açılım seçenekleri. Çeşitli donanım sistemleri ile ihtiyacınıza uygun çözümler."
-        keywords="pencere donanım, kapı donanım, açılım seçenekleri, winsa donanım, pvc aksesuar"
-      />
       <SistemComponent title={title} menuItem={menuItem} heading={heading} />
     </>
   );

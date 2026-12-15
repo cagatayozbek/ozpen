@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Box, Button, Container, Grid2 as Grid, Typography } from "@mui/material";
 import { Phone } from "@mui/icons-material";
-import SEO from "../SEO";
 import TeklifFormu from "./TeklifFormu";
 import tesis from "../../assets/ozpen-on.jpeg";
 import balkon from "../urunler/sistemler/detay/assets/vela-bg.jpg";
@@ -79,7 +78,6 @@ export default function HizmetTeklif({ type }) {
   const content = services[type];
   return (
     <Box component="main" sx={{ color: "#262626" }}>
-      <SEO title={content.title} description={content.description} />
       <Container maxWidth="lg">
         <Box sx={{ pt: { xs: 3, md: 6 }, pb: { xs: 4, md: 6 } }}>
           <Typography sx={{ fontSize: 14, color: "#777", mb: 3 }}>

@@ -4,16 +4,10 @@ import { WhatsApp, ArrowBack } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import "../../site/motion.js";
-import SEO from "../SEO";
 
 export default function Tesekkurler() {
   return (
     <>
-      <SEO
-        title="WhatsApp ile Teklif"
-        description="Teklif talebinizi iletmek için WhatsApp üzerinden mesaj gönderin."
-        robots="noindex, nofollow"
-      />
       <Box
         sx={{
           minHeight: "80vh",

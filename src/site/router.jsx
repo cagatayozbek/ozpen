@@ -38,24 +38,3 @@ export function useNavigate() {
 export const Link = forwardRef(function Link({ to, replace, state, reloadDocument, preventScrollReset, relative, ...rest }, ref) {
   return <a ref={ref} href={toHref(to)} {...rest} />;
 });
-
-export const NavLink = forwardRef(function NavLink({ className, style, children, end, caseSensitive, ...rest }, ref) {
-  const href = toHref(rest.to);
-  const { pathname } = currentLocation();
-  const isActive = end ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-  const resolve = (value) => (typeof value === "function" ? value({ isActive, isPending: false }) : value);
-  return (
-    <Link ref={ref} className={resolve(className)} style={resolve(style)} aria-current={isActive ? "page" : undefined} {...rest}>
-      {resolve(children)}
-    </Link>
-  );
-});
-
-export function Outlet() {
-  return null;
-}
-
-export function Navigate({ to }) {
-  if (typeof window !== "undefined") window.location.replace(toHref(to));
-  return null;
-}
