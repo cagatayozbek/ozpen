@@ -14,7 +14,6 @@ import {
   CardContent,
   CardMedia,
 } from "@mui/material";
-import SEO from "../SEO";
 import img1 from "./assets/salihogulları.png";
 import img2 from "./assets/yda.png";
 import img3 from "./assets/ozoguz-ins.png";
@@ -144,11 +143,6 @@ export default function Referanslar() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <SEO
-        title="Referanslarımız"
-        description="Özpen PVC referansları. Salihoğulları İnşaat, YDA, Özoğuz İnşaat, MK Çetin Yapı, Gintek ve daha fazlası ile çalıştık."
-        keywords="özpen referanslar, ankara pvc referanslar, winsa projeleri, özpen projeler"
-      />
       <Hero hero={hero} title="Referanslar" isBright={true} />
 
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>

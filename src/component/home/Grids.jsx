@@ -17,7 +17,6 @@ import { motion } from "framer-motion";
 import "../../site/motion.js";
 import { useInView } from "react-intersection-observer";
 
-import "./Grids.css";
 import { RiHome2Line } from "react-icons/ri";
 import { IoExtensionPuzzleOutline } from "react-icons/io5";
 import { PiWindowsLogoThin } from "react-icons/pi";

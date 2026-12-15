@@ -22,7 +22,6 @@ import { useInView } from "react-intersection-observer";
 import CountUp from "react-countup";
 import { AiOutlineFieldTime } from "react-icons/ai";
 import { Link } from "react-router-dom";
-import SEO from "../SEO";
 import BusinessMap from "../../site/BusinessMap";
 
 export default function Home() {
@@ -55,11 +54,6 @@ export default function Home() {
 
   return (
     <>
-      <SEO
-        title="PVC Pencere, Kapı ve Cam Balkon | Ankara Winsa Bayi"
-        description="Ankara’da PVC pencere, kapı ve cam balkon sistemleri. Başkent Özpen PVC ile pencere yenileme, üretim ve montaj seçeneklerini değerlendirin; keşif ve teklif için iletişime geçin."
-        keywords="ankara pvc pencere, ankara pimapen, ankara cam balkon, pvc fiyatları, cam balkon fiyatları, ev penceresi, daire penceresi, cam balkon ankara, winsa pencere fiyat, uygun pvc pencere"
-      />
       {/* Hero (LCP alanı) sunucu HTML'inde görünür gelmeli; opacity:0 ile başlatmak LCP'yi hidrasyona kadar geciktirir. */}
       <div>
         <Box className="simple-hero">

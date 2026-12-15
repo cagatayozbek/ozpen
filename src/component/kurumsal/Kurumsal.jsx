@@ -5,15 +5,10 @@ import Container from "@mui/material/Container";
 import logo from "../../assets/ozpen/ozpen-logo.png";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import SEO from "../SEO";
 
 export default function Kurumsal() {
   return (
     <>
-      <SEO
-        title="Kurumsal | Hakkımızda"
-        description="2000 yılından beri Ankara'da PVC pencere, kapı ve cam balkon sistemlerinde güvenilir hizmet. Ankara'nın en büyük Winsa bayisiyiz; profil tonajında Türkiye'deki Winsa bayileri arasında dönemsel olarak ilk iki sırada yer alıyoruz."
-      />
       <Hero hero={hero} title="Kurumsal" isBright={true} as="h1" />
       <Container>
         <Box

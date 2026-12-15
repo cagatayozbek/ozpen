@@ -1,11 +1,9 @@
 import React from "react";
 import { Container, Typography, Box } from "@mui/material";
-import SEO from "./SEO";
 
 export default function Gizlilik() {
   return (
     <Container component="main" maxWidth="md" sx={{ py: 6 }}>
-      <SEO title="Talep ve Ölçüm Bilgileri" description="Özpen teklif formunda kullanılan bilgiler ve isteğe bağlı ölçüm tercihleri." />
       <Typography component="h1" variant="h4" sx={{ mb: 4 }}>Talep ve ölçüm bilgileri</Typography>
       <Box sx={{ "& p": { mb: 3, lineHeight: 1.8 } }}>
         <Typography>Teklif formuna yazdığınız ad, telefon, ilçe/mahalle, hizmet seçimi ve notunuz Başkent Özpen PVC’nin talebinizi değerlendirmesi ve sizinle iletişime geçmesi için sunucuda kaydedilir. Kayıtlara yönetici girişiyle erişilir. Form alanlarına kimlik numarası, ödeme bilgisi veya sağlık bilgisi yazmayın.</Typography>

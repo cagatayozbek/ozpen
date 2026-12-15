@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import HizmetTeklif from "./HizmetTeklif";
 import { saveLead } from "../../lib/leads";
@@ -9,7 +8,7 @@ vi.mock("../../lib/leads", async () => ({ ...(await vi.importActual("../../lib/l
 vi.mock("../../lib/measurement", () => ({ readConsent: () => ({analytics:false, ads:false}), campaignSource: () => ({}), trackSavedLead: vi.fn() }));
 const id = "abcdef0123456789abcdef0123456789";
 function setup() {
-  render(<HelmetProvider><MemoryRouter><HizmetTeklif type="ev" /></MemoryRouter></HelmetProvider>);
+  render(<MemoryRouter><HizmetTeklif type="ev" /></MemoryRouter>);
   fireEvent.change(screen.getByLabelText(/Adınız Soyadınız/), { target: { value: "Örnek Müşteri" } });
   fireEvent.change(screen.getByLabelText(/Telefon Numaranız/), { target: { value: "05550000000" } });
   fireEvent.change(screen.getByLabelText(/Adresiniz/), { target: { value: "Çankaya / Örnek" } });

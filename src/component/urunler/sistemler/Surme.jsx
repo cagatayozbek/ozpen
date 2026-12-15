@@ -1,6 +1,5 @@
 import React from "react";
 import SistemComponent from "./SistemComponent";
-import SEO from "../../SEO";
 import img1 from "./assets/surme/plus.png";
 import img2 from "./assets/surme/plus1.png";
 import img3 from "./assets/surme/slide1.png";
@@ -12,11 +11,6 @@ import img7 from "./assets/surme/lotus1.png";
 export default function Surme({ heading }) {
   return (
     <>
-      <SEO
-        title="Sürme Sistemleri | Winsa"
-        description="Winsa sürme sistemleri. Comfort Slide Plus, Comfort Slide, Panorama HS-76, Lotus. Kolay kullanım ve mükemmel sızdırmazlık."
-        keywords="sürme pencere, sürme kapı, comfort slide, panorama, lotus, winsa sürme, sürme sistem"
-      />
       <SistemComponent title={title} menuItem={menuItem} heading={heading} />
     </>
   );

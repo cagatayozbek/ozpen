@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes, Link } from "react-router-dom";
 import HizmetTeklif from "./HizmetTeklif";
 import { saveLead } from "../../lib/leads";
@@ -12,7 +11,7 @@ test.each([
   ["balkon", "Cam Balkon", /Ankara Cam Balkon/],
 ])("%s page submits its selected service to the backend", async (type, service, heading) => {
   saveLead.mockResolvedValue({success:true,id:"abcdef0123456789abcdef0123456789",created:true});
-  render(<HelmetProvider><MemoryRouter><HizmetTeklif type={type} /></MemoryRouter></HelmetProvider>);
+  render(<MemoryRouter><HizmetTeklif type={type} /></MemoryRouter>);
   expect(screen.getByRole("heading", {level:1, name:heading})).toBeInTheDocument();
   expect(screen.getByLabelText(/Hangi Hizmeti/)).toHaveValue(service);
   fireEvent.change(screen.getByLabelText(/Adınız Soyadınız/), {target:{value:"Test"}});
@@ -25,10 +24,10 @@ test.each([
 });
 
 test("switching service routes resets the form", () => {
-  render(<HelmetProvider><MemoryRouter initialEntries={["/pvc"]}>
+  render(<MemoryRouter initialEntries={["/pvc"]}>
     <Link to="/balkon">Diğer hizmet</Link>
     <Routes><Route path="/pvc" element={<HizmetTeklif type="pvc" />} /><Route path="/balkon" element={<HizmetTeklif type="balkon" />} /></Routes>
-  </MemoryRouter></HelmetProvider>);
+  </MemoryRouter>);
   fireEvent.change(screen.getByLabelText(/Adınız Soyadınız/), {target:{value:"Test"}});
   fireEvent.click(screen.getByRole("link", {name:"Diğer hizmet"}));
   expect(screen.getByLabelText(/Hangi Hizmeti/)).toHaveValue("Cam Balkon");

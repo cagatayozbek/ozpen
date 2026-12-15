@@ -21,7 +21,6 @@ import {
   FaInstagram,
 } from "react-icons/fa6";
 import Hero from "../hero/Hero";
-import SEO from "../SEO";
 import BusinessMap, { MAP_DIRECTIONS_URL } from "../../site/BusinessMap";
 
 export default function Contact() {
@@ -78,11 +77,6 @@ export default function Contact() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <SEO
-        title="İletişim | Bize Ulaşın"
-        description="Özpen PVC iletişim bilgileri. Ankara'da pencere, kapı ve cam balkon sistemleri için bize ulaşın. Telefon: 0312 395 56 03"
-        keywords="özpen iletişim, ankara pvc iletişim, winsa ankara iletişim, özpen adres, özpen telefon"
-      />
       <Hero hero={hero} title="Bize Ulaşın" isBright={true} />
 
       <Container maxWidth="lg" sx={{ py: 8 }}>

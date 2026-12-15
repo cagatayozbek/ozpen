@@ -1,5 +1,4 @@
 import React from "react";
-import SEO from "../../../SEO";
 import logo from "../assets/surme/lotus1.png";
 import background from "./assets/lotus-bg.jpg";
 import teknik from "./assets/lotus-teknik.png";
@@ -17,10 +16,6 @@ export default function Lotus() {
         paddingBottom: "100px",
       }}
     >
-      <SEO 
-        title="Lotus | Winsa Ankara" 
-        description="Winsa Lotus sürme serisi, estetik ve fonksiyonelliği birleştirir. Ankara Özpen PVC." 
-      />
       <TeknikComponent
         title="Lotus"
         logo={logo}
