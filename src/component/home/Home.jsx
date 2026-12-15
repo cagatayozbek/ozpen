@@ -54,8 +54,11 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero (LCP alanı) sunucu HTML'inde görünür gelmeli; opacity:0 ile başlatmak LCP'yi hidrasyona kadar geciktirir. */}
-      <div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         <Box className="simple-hero">
           <div className="hero-background">
             <video
@@ -292,7 +295,7 @@ export default function Home() {
             </Box>
           </motion.div>
         </Container>
-      </div>
+      </motion.div>
     </>
   );
 }

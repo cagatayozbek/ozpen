@@ -229,7 +229,7 @@ export default function Contact() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.5 }}
           >
-            <BusinessMap />
+            <BusinessMap rounded />
           </motion.div>
         </motion.div>
       </Container>
