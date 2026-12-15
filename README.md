@@ -4,6 +4,8 @@ Astro ile üretilen statik site. Sayfalar derleme sırasında HTML olarak üreti
 
 ## Komutlar
 
+Projeyi Node.js 24 ile açın ve bağımlılıkları `npm ci` ile kurun.
+
 | Komut | Ne yapar |
 |---|---|
 | `npm run dev` | Geliştirme sunucusu (http://localhost:4321). `/php-backend` istekleri 127.0.0.1:8080'e yönlenir. |
@@ -21,3 +23,9 @@ Astro ile üretilen statik site. Sayfalar derleme sırasında HTML olarak üreti
 - `public/.htaccess`: https/www yönlendirmeleri, uzantısız adresler ve 404 sayfası.
 
 Yeni sayfa eklerken: `routes.js`'e kaydı ekleyin, `src/pages/` altına `.astro` dosyasını oluşturun. `npm test` başlık/açıklama uzunluklarını ve sayfa dosyasının varlığını denetler.
+
+Teklif API’si ve veritabanı kurulumu için [PHP kurulum rehberine](./php-backend/LEADS.md) bakın.
+
+## Lisans
+
+[MIT](./LICENSE)
