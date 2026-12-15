@@ -22,6 +22,7 @@ import {
 } from "react-icons/fa6";
 import Hero from "../hero/Hero";
 import SEO from "../SEO";
+import BusinessMap, { MAP_DIRECTIONS_URL } from "../../site/BusinessMap";
 
 export default function Contact() {
   const contactInfo = [
@@ -30,7 +31,7 @@ export default function Contact() {
       title: "Adres",
       content:
         "İVOKSAN, İvedik OSB, 1332. Sk. No:84-86, 06374 Yenimahalle/Ankara",
-      link: "https://maps.app.goo.gl/HWU1RcuSgUBs6RAt5",
+      link: MAP_DIRECTIONS_URL,
       color: "#d71920",
     },
     {
@@ -234,28 +235,7 @@ export default function Contact() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.5 }}
           >
-            <Box
-              sx={{
-                position: "relative",
-                width: "100%",
-                height: "400px",
-                borderRadius: "12px",
-                overflow: "hidden",
-              }}
-            >
-              <iframe
-                title="Başkent Özpen"
-                // Yer sorgulu embed: Google haritayı her ekran genişliğinde işletmenin
-                // üzerine ortalar. Eski `pb=` embed'i mobilde merkezi kaydırıyordu.
-                src="https://maps.google.com/maps?q=BA%C5%9EKENT%20%C3%96ZPEN%20PVC%20%7C%20W%C4%B0NSA&z=15&hl=tr&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </Box>
+            <BusinessMap />
           </motion.div>
         </motion.div>
       </Container>

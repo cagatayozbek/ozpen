@@ -177,10 +177,12 @@ $result = $conn->query($sql);
                 </select>
                 
                 <!-- Sürükle Bırak Alanı -->
-                <div id="dropZone" style="border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 15px; cursor: pointer;">
-                    <p>Resmi buraya sürükleyin veya tıklayın</p>
-                    <input type="file" id="fileInput" style="display: none;" accept="image/*">
-                    <img id="preview" style="max-width: 100%; max-height: 200px; display: none; margin-top: 10px;">
+                <div id="dropZone" style="border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 15px;">
+                    <button type="button" id="chooseImage" class="btn btn-primary">Resim seç</button>
+                    <p>Resmi buraya da sürükleyebilirsiniz.</p>
+                    <input type="file" id="fileInput" hidden accept="image/jpeg,image/png,image/webp">
+                    <img id="preview" alt="Seçilen resmin önizlemesi" hidden style="max-width: 100%; max-height: 200px; margin-top: 10px;">
+                    <p id="uploadStatus" role="status"></p>
                 </div>
                 
                 <input type="hidden" name="image" placeholder="Fotoğraf URL (Otomatik dolar)">
@@ -199,102 +201,112 @@ $result = $conn->query($sql);
             document.getElementById('modal').style.display = 'block';
         }
 
+        const referenceForm = document.getElementById('referenceForm');
+        const imageField = referenceForm.elements.image;
+        const saveButton = referenceForm.querySelector('button[type="submit"]');
+        const dropZone = document.getElementById('dropZone');
+        const chooseImage = document.getElementById('chooseImage');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const uploadStatus = document.getElementById('uploadStatus');
+        let currentUpload = null;
+        let previewUrl = '';
+
         function closeModal() {
             document.getElementById('modal').style.display = 'none';
-            document.getElementById('referenceForm').reset();
-            document.getElementById('location').value = '';
-            document.getElementById('preview').style.display = 'none';
-            document.getElementById('dropZone').innerHTML = `
-                <p>Resmi buraya sürükleyin veya tıklayın</p>
-                <input type="file" id="fileInput" style="display: none;" accept="image/*">
-                <img id="preview" style="max-width: 100%; max-height: 200px; display: none; margin-top: 10px;">
-            `;
-            setupFileUpload(); // Re-attach listeners
+            currentUpload?.abort();
+            currentUpload = null;
+            referenceForm.reset();
+            // Hidden inputs restore their last assigned value on reset.
+            imageField.value = '';
+            showPreview('');
+            setUploadStatus('');
         }
 
-        // Dosya Yükleme İşlemleri
-        function setupFileUpload() {
-            const dropZone = document.getElementById('dropZone');
-            const fileInput = document.getElementById('fileInput');
-            const preview = document.getElementById('preview');
+        function showPreview(url) {
+            if (previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
+            previewUrl = url;
+            preview.hidden = !url;
+            if (url) preview.src = url;
+            else preview.removeAttribute('src');
+        }
 
-            dropZone.onclick = () => fileInput.click();
+        function setUploadStatus(message) {
+            uploadStatus.textContent = message;
+            chooseImage.disabled = Boolean(currentUpload);
+            saveButton.disabled = Boolean(currentUpload);
+        }
 
-            dropZone.ondragover = (e) => {
-                e.preventDefault();
-                dropZone.style.borderColor = '#667eea';
-                dropZone.style.background = '#f0f4ff';
-            };
+        chooseImage.onclick = () => fileInput.click();
+        fileInput.onchange = () => {
+            const file = fileInput.files[0];
+            fileInput.value = '';
+            handleFile(file);
+        };
 
-            dropZone.ondragleave = () => {
-                dropZone.style.borderColor = '#ccc';
-                dropZone.style.background = 'white';
-            };
+        dropZone.ondragover = (event) => {
+            event.preventDefault();
+            dropZone.style.borderColor = '#667eea';
+            dropZone.style.background = '#f0f4ff';
+        };
+        dropZone.ondragleave = () => {
+            dropZone.style.borderColor = '#ccc';
+            dropZone.style.background = 'white';
+        };
+        dropZone.ondrop = (event) => {
+            event.preventDefault();
+            dropZone.ondragleave();
+            handleFile(event.dataTransfer.files[0]);
+        };
 
-            dropZone.ondrop = (e) => {
-                e.preventDefault();
-                dropZone.style.borderColor = '#ccc';
-                dropZone.style.background = 'white';
-                handleFile(e.dataTransfer.files[0]);
-            };
+        async function handleFile(file) {
+            if (!file || currentUpload) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                setUploadStatus('Sadece JPG, PNG veya WEBP formatında resim yükleyebilirsiniz.');
+                return;
+            }
 
-            fileInput.onchange = (e) => handleFile(e.target.files[0]);
+            const upload = new AbortController();
+            currentUpload = upload;
+            setUploadStatus('Resim yükleniyor…');
+            showPreview(URL.createObjectURL(file));
+            const body = new FormData();
+            body.append('file', file);
+            let message = 'Resim yüklenemedi. Tekrar deneyebilirsiniz.';
 
-            async function handleFile(file) {
-                if (!file) return;
-
-                // Format kontrolü
-                const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
-                if (!validTypes.includes(file.type)) {
-                    alert('Hata: Sadece JPG, PNG veya WEBP formatında resim yükleyebilirsiniz.');
+            try {
+                const response = await fetch(UPLOAD_URL, {
+                    method: 'POST',
+                    headers: { 'X-CSRF-Token': CSRF_TOKEN },
+                    body,
+                    signal: upload.signal,
+                });
+                const data = await response.json();
+                if (upload.signal.aborted) return;
+                if (!response.ok || data.success !== true || !data.url) {
+                    message = data.message || message;
+                    showPreview(imageField.value);
                     return;
                 }
-
-                // Önizleme
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-
-                // Yükleme
-                const formData = new FormData();
-                formData.append('file', file);
-
-                dropZone.innerHTML += '<p>Yükleniyor...</p>';
-
-                try {
-                    const res = await fetch(UPLOAD_URL, {
-                        method: 'POST',
-                        headers: {
-                            'X-CSRF-Token': CSRF_TOKEN
-                        },
-                        body: formData
-                    });
-                    const data = await res.json();
-                    
-                    if (data.success) {
-                        document.querySelector('input[name="image"]').value = data.url;
-                        alert('Resim yüklendi! ✅');
-                    } else {
-                        alert('Hata: ' + data.message);
-                    }
-                } catch (err) {
-                    alert('Yükleme hatası!');
+                imageField.value = data.url;
+                message = 'Resim yüklendi.';
+            } catch {
+                if (!upload.signal.aborted) showPreview(imageField.value);
+            } finally {
+                if (currentUpload === upload) {
+                    currentUpload = null;
+                    setUploadStatus(message);
                 }
             }
         }
 
-        // Sayfa yüklendiğinde event listener'ları ata
-        document.addEventListener('DOMContentLoaded', setupFileUpload);
-
-        document.getElementById('referenceForm').addEventListener('submit', async (e) => {
+        referenceForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (currentUpload) return;
             const formData = new FormData(e.target);
             const data = Object.fromEntries(formData);
 
-            const response = await fetch('../api/references.php', {
+            const response = await fetch(API_URL, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -315,7 +327,7 @@ $result = $conn->query($sql);
         async function deleteReference(id) {
             if (!confirm('Bu referansı silmek istediğinizden emin misiniz?')) return;
 
-            const response = await fetch('../api/references.php', {
+            const response = await fetch(API_URL, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

@@ -23,6 +23,7 @@ import CountUp from "react-countup";
 import { AiOutlineFieldTime } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import SEO from "../SEO";
+import BusinessMap from "../../site/BusinessMap";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -293,20 +294,7 @@ export default function Home() {
                 Ankara'nın merkezinde, sizlere hizmet vermekten mutluluk
                 duyuyoruz
               </Typography>
-              <Box
-                sx={{ position: "relative", width: "100%", height: "500px" }}
-              >
-                <iframe
-                  title="Başkent Özpen"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d33252.626023460936!2d32.74253822149987!3d39.977539853831935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34988ac52cd5d%3A0x948ebc434c04eca2!2zQkHFnytFTlQgw5ZaUEVOIFBWQw!5e0!3m2!1str!2str!4v1730127193232!5m2!1str!2str"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </Box>
+              <BusinessMap height={500} />
             </Box>
           </motion.div>
         </Container>

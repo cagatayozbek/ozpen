@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/lead_common.php';
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $data = lead_body();
 lead_rate_limit($conn, 'leads');
 if (!empty($data['website'])) lead_json(['success' => false, 'message' => 'Kayıt yapılamadı.'], 422);
