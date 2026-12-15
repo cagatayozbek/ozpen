@@ -1,12 +1,14 @@
 import { colors, colors1 } from "./colorArrays";
+import img1 from "./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png";
+import img2 from "./assets/yenidorado76jpg_29-01-2021_18-31-47.jpg";
 
 const products = [
   {
     id: "dorado-76",
     category: "pencere-ve-kapı-sistemleri",
     name: "Dorado 76",
-    teknikImage: require("./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png"),
-    logo: require("./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png"),
+    teknikImage: img1,
+    logo: img1,
     technicalData: [
       { label: "Profil Genişliği", value: "76 mm" },
       { label: "Odacık Sayısı", value: "5" },
@@ -24,8 +26,8 @@ const products = [
     id: "dorado-76",
     category: "pencere-ve-kapı-sistemleri",
     name: "Dorado 76",
-    teknikImage: require("./assets/yenidorado76jpg_29-01-2021_18-31-47.jpg"),
-    logo: require("./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png"),
+    teknikImage: img2,
+    logo: img1,
     technicalData: [
       { label: "Profil Genişliği", value: "76 mm" },
       { label: "Odacık Sayısı", value: "5" },
@@ -43,8 +45,8 @@ const products = [
     id: "dorado-76",
     category: "pencere-ve-kapı-sistemleri",
     name: "Dorado 76",
-    teknikImage: require("./assets/yenidorado76jpg_29-01-2021_18-31-47.jpg"),
-    logo: require("./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png"),
+    teknikImage: img2,
+    logo: img1,
     technicalData: [
       { label: "Profil Genişliği", value: "76 mm" },
       { label: "Odacık Sayısı", value: "5" },
@@ -62,8 +64,8 @@ const products = [
     id: "dorado-76",
     category: "pencere-ve-kapı-sistemleri",
     name: "Dorado 76",
-    teknikImage: require("./assets/yenidorado76jpg_29-01-2021_18-31-47.jpg"),
-    logo: require("./assets/yeni-dorado-76png-29-01-2021-18-33-55png_12-03-2024_14-39-02.png"),
+    teknikImage: img2,
+    logo: img1,
     technicalData: [
       { label: "Profil Genişliği", value: "76 mm" },
       { label: "Odacık Sayısı", value: "5" },

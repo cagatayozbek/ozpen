@@ -1,0 +1,65 @@
+---
+import "bootstrap/dist/css/bootstrap.min.css";
+import "../index.css";
+import "../App.css";
+import "../site/global.css";
+import Header from "../component/header/Header.jsx";
+import Footer from "../component/footer/Footer.jsx";
+import Measurement from "../component/Measurement.jsx";
+import WhatsAppButton from "../site/WhatsAppButton.jsx";
+import { setServerPath } from "../site/router.jsx";
+import { routeByPath, SITE_URL, BUSINESS, NOT_FOUND } from "../site/routes.js";
+import { pageSchema } from "../site/schema.js";
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const route = path === NOT_FOUND.path ? NOT_FOUND : routeByPath[path];
+if (!route) throw new Error(`routes.js içinde tanımlı olmayan sayfa: ${path}`);
+
+setServerPath(path);
+
+const canonical = `${SITE_URL}${route.canonical ?? route.path}`;
+const ogImage = route.image ?? BUSINESS.logo;
+const schema = route.noindex ? null : pageSchema(route);
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{route.title}</title>
+    <meta name="description" content={route.description} />
+    {route.noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={BUSINESS.shortName} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={route.title} />
+    <meta property="og:description" content={route.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#d71920" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <div class="site-shell">
+      <Header client:load />
+      <slot />
+      <Footer />
+      <Measurement client:only="react" />
+      <WhatsAppButton />
+    </div>
+  </body>
+</html>

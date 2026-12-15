@@ -84,6 +84,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         button:hover {
             background: #5568d3;
         }
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
     </style>
 </head>
 <body>
@@ -93,7 +104,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="error"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
         <?php endif; ?>
         <form method="POST">
-            <input type="password" name="password" placeholder="Admin Şifresi" required autofocus>
+            <label for="current-password" class="visually-hidden">Admin şifresi</label>
+            <input type="password" id="current-password" name="password" placeholder="Admin Şifresi" autocomplete="current-password" enterkeyhint="done" required autofocus>
             <button type="submit">Giriş Yap</button>
         </form>
     </div>

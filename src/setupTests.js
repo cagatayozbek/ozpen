@@ -2,7 +2,8 @@
 // allows you to do things like:
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { webcrypto } from 'node:crypto';
 
 class MockIntersectionObserver {
   constructor(callback) {
@@ -30,5 +31,11 @@ Object.defineProperty(global, "IntersectionObserver", {
 
 Object.defineProperty(window, "scrollTo", {
   writable: true,
-  value: jest.fn(),
+  value: vi.fn(),
+});
+
+// jsdom does not expose the browser Web Crypto API in this CRA version.
+Object.defineProperty(window, "crypto", {
+  configurable: true,
+  value: webcrypto,
 });

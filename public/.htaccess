@@ -1,9 +1,49 @@
+# Astro statik çıktısı: her sayfa /yol.html dosyası olarak üretilir.
+Options -MultiViews
+DirectorySlash Off
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+
+  # Tek kanonik adres: https://ozpenpvc.com.tr (www ve http 301 ile yönlenir)
+  RewriteCond %{HTTP_HOST} ^www\.ozpenpvc\.com\.tr$ [NC]
+  RewriteRule ^(.*)$ https://ozpenpvc.com.tr/$1 [R=301,L]
+
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://ozpenpvc.com.tr/$1 [R=301,L]
+
+  # Eski Türkçe karakterli donanım adresleri
+  RewriteRule ^urunler/donan(ı|%C4%B1)m-sistemleri(/.*)?$ /urunler/donanim-sistemleri [R=301,L,NE]
+
+  # Kaldırılan kopya sayfa (/perakende ile aynı içerik)
+  RewriteRule ^ev-pencere-kapi(\.html)?/?$ /perakende [R=301,L]
+
+  # /index.html ve .html uzantılı adresler uzantısız kanonik adrese
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+
+  # PHP dizinlerinin index.php girişleri için sondaki eğik çizgiyi koru.
+  RewriteCond %{REQUEST_URI} ^/php-backend(?:/|$)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+  # Statik sayfalarda sondaki eğik çizgiyi kaldır (kök hariç).
+  RewriteCond %{REQUEST_URI} !^/php-backend/
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Uzantısız adresi .html dosyasına eşle
+  RewriteCond %{REQUEST_URI} !^/php-backend/
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>

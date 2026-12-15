@@ -1,5 +1,19 @@
-# https://www.robotstxt.org/robotstxt.html
+# Arama motorları ve yapay zekâ arama botları dahil tüm tarayıcılara açık.
 User-agent: *
 Allow: /
+Disallow: /php-backend/
+
+# Yapay zekâ botları açıkça izinli (plan: Faz 2)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /php-backend/
 
 Sitemap: https://ozpenpvc.com.tr/sitemap.xml

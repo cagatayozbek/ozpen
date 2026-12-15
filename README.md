@@ -1,36 +1,31 @@
-# ozpen
+# Başkent Özpen PVC web sitesi
 
-> Corporate marketing website for **Özpen PVC**, a PVC window & door manufacturer — a fast, animated, SEO-optimized single-page React site. **Live:** [ozpenpvc.com.tr](https://ozpenpvc.com.tr)
+Astro ile üretilen statik site. Sayfalar derleme sırasında HTML olarak üretilir; formlar, menü ve ölçüm tercihleri gibi etkileşimli bölümler React ile tarayıcıda canlanır.
 
-A production company website with product galleries, animated stats, an embedded location map, and contact section — built as a real client deliverable.
+## Komutlar
 
-## Features
+Projeyi Node.js 24 ile açın ve bağımlılıkları `npm ci` ile kurun.
 
-- **Responsive single-page site** with smooth section navigation
-- **Product gallery** / carousel of PVC product photos
-- **Animated UI** — scroll-triggered reveals (`framer-motion`, intersection observer), animated counters (`react-countup`), parallax sections
-- **Embedded Google Maps** location (`@vis.gl/react-google-maps`)
-- **SEO** via `react-helmet-async` (meta tags, social previews)
-- **Contact section** and embedded media (YouTube)
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Geliştirme sunucusu (http://localhost:4321). `/php-backend` istekleri 127.0.0.1:8080'e yönlenir. |
+| `npm run build` | Siteyi `build/` klasörüne üretir. Bu klasörün içeriği Apache sunucusuna yüklenir. |
+| `npm run preview` | Üretilen `build/` klasörünü yerelde sunar. |
+| `npm test` | Vitest testleri. |
 
-## Tech stack
+## Yapı
 
-- **React** (Create React App)
-- **MUI** + **React-Bootstrap** for UI
-- **framer-motion**, `react-parallax`, `react-countup`, `react-owl-carousel` for motion
-- `@vis.gl/react-google-maps`, `react-helmet-async`
-- Deployed at **ozpenpvc.com.tr** (GitHub Pages build also available)
+- `src/site/routes.js`: Tüm sayfa adresleri, başlıklar, açıklamalar, breadcrumb ve işletme bilgileri (NAP). Sitemap de buradan üretilir.
+- `src/site/schema.js`: JSON-LD yapısal veri (işletme, sayfa, breadcrumb, ürün).
+- `src/layouts/Layout.astro`: Ortak `<head>`, header, footer, WhatsApp düğmesi.
+- `src/pages/`: Her adres için bir `.astro` dosyası; mevcut React sayfa bileşenini render eder.
+- `src/site/router.jsx`: `react-router-dom` yerine geçen küçük uyum katmanı (linkler tam sayfa geçişi yapar).
+- `public/.htaccess`: https/www yönlendirmeleri, uzantısız adresler ve 404 sayfası.
 
-## Getting started
+Yeni sayfa eklerken: `routes.js`'e kaydı ekleyin, `src/pages/` altına `.astro` dosyasını oluşturun. `npm test` başlık/açıklama uzunluklarını ve sayfa dosyasının varlığını denetler.
 
-```bash
-git clone https://github.com/cagatayozbek/ozpen.git
-cd ozpen
-npm install
-npm start        # http://localhost:3000
-npm run build    # production build
-```
+Teklif API’si ve veritabanı kurulumu için [PHP kurulum rehberine](./php-backend/LEADS.md) bakın.
 
-## License
+## Lisans
 
 [MIT](./LICENSE)

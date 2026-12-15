@@ -25,3 +25,13 @@ yarn-error.log*
 
 # Backend Config
 php-backend/config.php
+
+# Astro
+.astro/
+
+# Claude Code local config
+.claude/
+
+# Modern Web Guidance agent skill (yerel)
+.agents/
+skills-lock.json

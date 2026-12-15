@@ -1,28 +1,72 @@
+import img1 from "./assets/kol/metalikgumus.jpg";
+import img2 from "./assets/kol/metalikgumus-kol.png";
+import img3 from "./assets/kol/gumus.jpg";
+import img4 from "./assets/kol/gumus-kol.png";
+import img5 from "./assets/kol/bronz.jpg";
+import img6 from "./assets/kol/vizon-kol.png";
+import img7 from "./assets/kol/koyu-kahverengi.jpg";
+import img8 from "./assets/kol/metalikantrasit-kol.png";
+import img9 from "./assets/kol/beyaz.jpg";
+import img10 from "./assets/kol/beyaz-kol.png";
+import img11 from "./assets/pencere/altinmese1.jpg";
+import img12 from "./assets/pencere/altin-mese.png";
+import img13 from "./assets/pencere/antikmese1.jpg";
+import img14 from "./assets/pencere/antik-mese.png";
+import img15 from "./assets/pencere/antrasit-gri1.jpg";
+import img16 from "./assets/pencere/antrasit-gri.png";
+import img17 from "./assets/pencere/findik1.jpg";
+import img18 from "./assets/pencere/findik.png";
+import img19 from "./assets/pencere/crown-platin1.jpg";
+import img20 from "./assets/pencere/crown-platin.png";
+import img21 from "./assets/pencere/krem1.jpg";
+import img22 from "./assets/pencere/krem.png";
+import img23 from "./assets/pencere/kulsiyah.jpg";
+import img24 from "./assets/pencere/kul-siyahi.png";
+import img25 from "./assets/pencere/maun.jpg";
+import img26 from "./assets/pencere/maun.png";
+import img27 from "./assets/pencere/metalik-antrasit1.jpg";
+import img28 from "./assets/pencere/metalik-antrasit.png";
+import img29 from "./assets/pencere/metalik-gumus1.jpg";
+import img30 from "./assets/pencere/metalik-gumus.png";
+import img31 from "./assets/pencere/pyrite1.jpg";
+import img32 from "./assets/pencere/pyrite.png";
+import img33 from "./assets/pencere/vizon1.jpg";
+import img34 from "./assets/pencere/vizon.png";
+import img35 from "./assets/pencere/winchester1.jpg";
+import img36 from "./assets/pencere/winchester.png";
+import img37 from "./assets/cambalkon/antrasit-gri.jpg";
+import img38 from "./assets/cambalkon/vizon.jpg";
+import img39 from "./assets/cambalkon/natural-eloksal.jpg";
+import img40 from "./assets/cambalkon/altinmese.jpg";
+import img41 from "./assets/cambalkon/titan.jpg";
+import img42 from "./assets/cambalkon/beyaz.jpg";
+import img43 from "./assets/cambalkon/siyah.jpg";
+import img44 from "./assets/cambalkon/metalik-antrasit-gri.jpg";
 export const colors = [
   {
     name: "Gümüş",
-    colorImage: require("./assets/kol/metalikgumus.jpg"),
-    productImage: require("./assets/kol/metalikgumus-kol.png"),
+    colorImage: img1,
+    productImage: img2,
   },
   {
     name: "Titan",
-    colorImage: require("./assets/kol/gumus.jpg"),
-    productImage: require("./assets/kol/gumus-kol.png"),
+    colorImage: img3,
+    productImage: img4,
   },
   {
     name: "Bronz",
-    colorImage: require("./assets/kol/bronz.jpg"),
-    productImage: require("./assets/kol/vizon-kol.png"),
+    colorImage: img5,
+    productImage: img6,
   },
   {
     name: "Koyu Kahverengi",
-    colorImage: require("./assets/kol/koyu-kahverengi.jpg"),
-    productImage: require("./assets/kol/metalikantrasit-kol.png"),
+    colorImage: img7,
+    productImage: img8,
   },
   {
     name: "Beyaz",
-    colorImage: require("./assets/kol/beyaz.jpg"),
-    productImage: require("./assets/kol/beyaz-kol.png"),
+    colorImage: img9,
+    productImage: img10,
   },
 ];
 
@@ -33,120 +77,120 @@ export const description = `Winsa pvc pencere, kapı ve sürme sistemlerinizi mi
 export const colors1 = [
   {
     name: "Altın Meşe",
-    colorImage: require("./assets/pencere/altinmese1.jpg"),
-    productImage: require("./assets/pencere/altin-mese.png"),
+    colorImage: img11,
+    productImage: img12,
   },
   {
     name: "Antik Meşe",
-    colorImage: require("./assets/pencere/antikmese1.jpg"),
-    productImage: require("./assets/pencere/antik-mese.png"),
+    colorImage: img13,
+    productImage: img14,
   },
   {
     name: "Antrasit Gri",
-    colorImage: require("./assets/pencere/antrasit-gri1.jpg"),
-    productImage: require("./assets/pencere/antrasit-gri.png"),
+    colorImage: img15,
+    productImage: img16,
   },
   {
     name: "Fındık",
-    colorImage: require("./assets/pencere/findik1.jpg"),
-    productImage: require("./assets/pencere/findik.png"),
+    colorImage: img17,
+    productImage: img18,
   },
   {
     name: "Crown Platin",
-    colorImage: require("./assets/pencere/crown-platin1.jpg"),
-    productImage: require("./assets/pencere/crown-platin.png"),
+    colorImage: img19,
+    productImage: img20,
   },
   {
     name: "Krem",
-    colorImage: require("./assets/pencere/krem1.jpg"),
-    productImage: require("./assets/pencere/krem.png"),
+    colorImage: img21,
+    productImage: img22,
   },
 
   {
     name: "Kül Siyahi",
-    colorImage: require("./assets/pencere/kulsiyah.jpg"),
-    productImage: require("./assets/pencere/kul-siyahi.png"),
+    colorImage: img23,
+    productImage: img24,
   },
   {
     name: "Maun",
-    colorImage: require("./assets/pencere/maun.jpg"),
-    productImage: require("./assets/pencere/maun.png"),
+    colorImage: img25,
+    productImage: img26,
   },
   {
     name: "Metalik Antrasit",
-    colorImage: require("./assets/pencere/metalik-antrasit1.jpg"),
-    productImage: require("./assets/pencere/metalik-antrasit.png"),
+    colorImage: img27,
+    productImage: img28,
   },
   {
     name: "Metalik Gümüş",
-    colorImage: require("./assets/pencere/metalik-gumus1.jpg"),
-    productImage: require("./assets/pencere/metalik-gumus.png"),
+    colorImage: img29,
+    productImage: img30,
   },
   {
     name: "Pyrite",
-    colorImage: require("./assets/pencere/pyrite1.jpg"),
-    productImage: require("./assets/pencere/pyrite.png"),
+    colorImage: img31,
+    productImage: img32,
   },
   {
     name: "Vizon",
-    colorImage: require("./assets/pencere/vizon1.jpg"),
-    productImage: require("./assets/pencere/vizon.png"),
+    colorImage: img33,
+    productImage: img34,
   },
   {
     name: "Winchester",
-    colorImage: require("./assets/pencere/winchester1.jpg"),
-    productImage: require("./assets/pencere/winchester.png"),
+    colorImage: img35,
+    productImage: img36,
   },
 ];
 
 export const kartela = [
   {
     name: "Antrasit Gri",
-    src: require("./assets/cambalkon/antrasit-gri.jpg"),
+    src: img37,
   },
-  { name: "Vizon", src: require("./assets/cambalkon/vizon.jpg") },
+  { name: "Vizon", src: img38 },
   {
     name: "Satine",
-    src: require("./assets/cambalkon/natural-eloksal.jpg"),
+    src: img39,
   },
-  { name: "Altın Meşe", src: require("./assets/cambalkon/altinmese.jpg") },
-  { name: "Titan", src: require("./assets/cambalkon/titan.jpg") },
+  { name: "Altın Meşe", src: img40 },
+  { name: "Titan", src: img41 },
 ];
 
 export const kartela2 = [
   {
     name: "Sedef Beyaz",
-    src: require("./assets/cambalkon/beyaz.jpg"),
+    src: img42,
   },
   {
     name: "Natural Eloksal",
-    src: require("./assets/cambalkon/natural-eloksal.jpg"),
+    src: img39,
   },
-  { name: "Titan", src: require("./assets/cambalkon/titan.jpg") },
-  { name: "Vizon Mat", src: require("./assets/cambalkon/vizon.jpg") },
+  { name: "Titan", src: img41 },
+  { name: "Vizon Mat", src: img38 },
   {
     name: "Antrasit Gri",
-    src: require("./assets/cambalkon/antrasit-gri.jpg"),
+    src: img37,
   },
 
   {
     name: "Siyah",
-    src: require("./assets/cambalkon/siyah.jpg"),
+    src: img43,
   },
-  { name: "Altın Meşe", src: require("./assets/cambalkon/altinmese.jpg") },
+  { name: "Altın Meşe", src: img40 },
 ];
 
 export const kartela3 = [
   {
     name: "Antrasit Gri Texture",
-    src: require("./assets/cambalkon/metalik-antrasit-gri.jpg"),
+    src: img44,
   },
   {
     name: "Siyah Mat Texture",
-    src: require("./assets/cambalkon/siyah.jpg"),
+    src: img43,
   },
   {
     name: "Kahverengi Texture",
-    src: require("./assets/cambalkon/natural-eloksal.jpg"),
+    src: img39,
   },
 ];

@@ -1,14 +1,90 @@
-/* Footer.css */
-.footer-link {
-  color: #fff; /* Link rengi */
-  text-decoration: none; /* Alt çizgiyi kaldır */
-  transition: text-decoration 0.2s; /* Geçiş efekti */
+.site-footer {
+  background: #1b1e24;
+  border-top: 4px solid #d71920;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 100px;
 }
 
-ul li {
-  margin: 10px 0; /* Liste elemanları arasındaki mesafe */
+.site-footer-inner {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 56px 24px 40px;
 }
 
-ul li:hover .footer-link {
-  text-decoration: underline; /* Hover durumunda alt çizgi */
+.site-footer-logo {
+  display: block;
+  height: 36px;
+  margin-bottom: 40px;
+  width: auto;
+}
+
+.site-footer-grid {
+  display: grid;
+  gap: 32px 40px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.site-footer-title {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px;
+}
+
+.site-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer-list li {
+  margin: 0 0 9px;
+}
+
+.site-footer .footer-link {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer .footer-link:hover,
+.site-footer .footer-link:focus-visible {
+  color: #fff;
+}
+
+.site-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 12px 24px;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 20px 24px 28px;
+}
+
+.site-footer-bottom .footer-link {
+  font-size: 0.85rem;
+}
+
+.site-footer-legal {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 899px) {
+  /* WhatsApp butonunun alt şeridi örtmemesi için */
+  .site-footer-bottom {
+    padding-bottom: 76px;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Masaüstünde WhatsApp butonu sağ altta: bağlantılar onun altında kalmasın */
+  .site-footer-bottom {
+    padding-right: max(24px, calc(130px - (100vw - 1280px) / 2));
+  }
 }

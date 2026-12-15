@@ -1,0 +1,62 @@
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #fff;
+  font-size: 1.45rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  background-color: #20bd5a;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+@media (min-width: 900px) {
+  .whatsapp-fab {
+    right: 40px;
+    bottom: 40px;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+}
+
+/* Çerez şeridi açıkken WhatsApp butonu şeridin üstünde kalsın */
+.whatsapp-fab {
+  bottom: calc(14px + var(--cookie-bar-h, 0px));
+}
+
+@media (min-width: 900px) {
+  .whatsapp-fab {
+    bottom: calc(40px + var(--cookie-bar-h, 0px));
+  }
+}
+
+/* Hareketi azalt tercihi: CSS animasyonlarını ve geçişlerini fiilen kapat. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
