@@ -3,6 +3,7 @@ import { Box, Container, Typography, Button } from "@mui/material";
 import { WhatsApp, ArrowBack } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import SEO from "../SEO";
 
 export default function Tesekkurler() {

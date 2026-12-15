@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Hero from "../hero/Hero";
 import hero from "../../assets/ozpen-on.jpeg";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import {
   Container,
   Typography,

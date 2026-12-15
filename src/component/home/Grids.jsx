@@ -14,6 +14,7 @@ import React from "react";
 
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import { useInView } from "react-intersection-observer";
 
 import "./Grids.css";

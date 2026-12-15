@@ -2,6 +2,7 @@ import React from "react";
 import hero from "../../assets/ozpen-on.jpeg";
 import "./Contact.css";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import {
   Container,
   Grid2 as Grid,

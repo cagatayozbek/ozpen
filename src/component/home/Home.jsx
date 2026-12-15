@@ -17,6 +17,7 @@ import {
   Grid2 as Grid,
 } from "@mui/material";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import { useInView } from "react-intersection-observer";
 import CountUp from "react-countup";
 import { AiOutlineFieldTime } from "react-icons/ai";
@@ -58,11 +59,8 @@ export default function Home() {
         description="Ankara’da PVC pencere, kapı ve cam balkon sistemleri. Başkent Özpen PVC ile pencere yenileme, üretim ve montaj seçeneklerini değerlendirin; keşif ve teklif için iletişime geçin."
         keywords="ankara pvc pencere, ankara pimapen, ankara cam balkon, pvc fiyatları, cam balkon fiyatları, ev penceresi, daire penceresi, cam balkon ankara, winsa pencere fiyat, uygun pvc pencere"
       />
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
+      {/* Hero (LCP alanı) sunucu HTML'inde görünür gelmeli; opacity:0 ile başlatmak LCP'yi hidrasyona kadar geciktirir. */}
+      <div>
         <Box className="simple-hero">
           <div className="hero-background">
             <video
@@ -312,7 +310,7 @@ export default function Home() {
             </Box>
           </motion.div>
         </Container>
-      </motion.div>
+      </div>
     </>
   );
 }

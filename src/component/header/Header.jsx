@@ -22,6 +22,7 @@ import {
 } from "@mui/icons-material";
 import { PiGridFourLight, PiArrowsLeftRightLight, PiGarageLight, PiWrenchLight, PiBuildingsLight } from "react-icons/pi";
 import { motion } from "framer-motion";
+import "../../site/motion.js";
 import logoDark from "./logo-siyah.png";
 import logoLight from "./logo-beyaz.png";
 import "./Header.css";

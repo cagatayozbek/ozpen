@@ -31,3 +31,7 @@ php-backend/config.php
 
 # Claude Code local config
 .claude/
+
+# Modern Web Guidance agent skill (yerel)
+.agents/
+skills-lock.json
