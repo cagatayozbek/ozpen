@@ -72,8 +72,8 @@ export default function Measurement() {
             </Typography>
             <Box sx={{ display: "flex", gap: 1, flexShrink: 0, flexWrap: { xs: "wrap", sm: "nowrap" } }}>
               <Button onClick={openPrefs} sx={{ ...btn.text, ...btn.compact, order: { xs: 3, md: 0 }, flex: { xs: "1 1 100%", sm: "0 0 auto" } }}>Çerez Ayarları</Button>
-              <Button onClick={necessaryOnly} variant="outlined" sx={{ ...btn.secondary, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" } }}>Sadece Gerekli Olanlar</Button>
-              <Button onClick={acceptAll} variant="contained" disableElevation sx={{ ...btn.primary, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" } }}>Tümünü Kabul Et</Button>
+              <Button onClick={necessaryOnly} variant="contained" disableElevation sx={{ ...btn.choice, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" }, minWidth: { sm: 210 } }}>Sadece Gerekli Olanlar</Button>
+              <Button onClick={acceptAll} variant="contained" disableElevation sx={{ ...btn.choice, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" }, minWidth: { sm: 210 } }}>Tümünü Kabul Et</Button>
             </Box>
           </Box>
         </Box>
@@ -105,9 +105,9 @@ export default function Measurement() {
         </Box>
         <Divider />
         <Box sx={{ display: "flex", flexDirection: { xs: "column-reverse", sm: "row" }, gap: 1, px: 3, py: 2 }}>
-          <Button onClick={necessaryOnly} variant="outlined" sx={{ ...btn.secondary, flex: { sm: "1 1 auto" } }}>Sadece Gerekli Olanlar</Button>
-          <Button onClick={() => choose({ analytics, ads })} variant="outlined" sx={{ ...btn.secondary, flex: { sm: "1 1 auto" } }}>Seçimleri Kaydet</Button>
-          <Button onClick={acceptAll} variant="contained" disableElevation sx={{ ...btn.primary, flex: { sm: "1 1 auto" } }}>Tümünü Kabul Et</Button>
+          <Button onClick={necessaryOnly} variant="contained" disableElevation sx={{ ...btn.choice, flex: { sm: "1 1 0" } }}>Sadece Gerekli Olanlar</Button>
+          <Button onClick={() => choose({ analytics, ads })} variant="contained" disableElevation sx={{ ...btn.choice, flex: { sm: "1 1 0" } }}>Seçimleri Kaydet</Button>
+          <Button onClick={acceptAll} variant="contained" disableElevation sx={{ ...btn.choice, flex: { sm: "1 1 0" } }}>Tümünü Kabul Et</Button>
         </Box>
       </Dialog>
     </>
@@ -116,8 +116,8 @@ export default function Measurement() {
 
 const base = { textTransform: "none", fontWeight: 600, fontSize: "0.9rem", borderRadius: 0, py: 1.1, px: 2, lineHeight: 1.25, whiteSpace: "nowrap" };
 const btn = {
-  primary: { ...base, bgcolor: "#d71920", color: "#fff", "&:hover": { bgcolor: "#b3141a" } },
-  secondary: { ...base, color: "#20242c", borderColor: "#d3d6dc", "&:hover": { borderColor: "#20242c", bgcolor: "#f6f7f9" } },
+  // Kabul ve ret aynı görünümde: KVKK rehberi, birini öne çıkarmayı yönlendirme sayıyor.
+  choice: { ...base, bgcolor: "#20242c", color: "#fff", "&:hover": { bgcolor: "#3a404c" } },
   compact: { py: { xs: 0.85, md: 0.9 }, px: { xs: 1, sm: 2.25 }, fontSize: { xs: "0.85rem", md: "0.88rem" } },
   text: { ...base, color: "#5a606b", py: 0.75, "&:hover": { bgcolor: "#f6f7f9", color: "#20242c" } },
 };
