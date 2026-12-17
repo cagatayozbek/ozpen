@@ -15,7 +15,10 @@ export const BUSINESS = {
   postalCode: "06374",
   // TODO: GBP iğnesinin koordinatıyla değiştirilecek.
   geo: { latitude: 39.977539853831935, longitude: 32.74253822149987 },
-  logo: `${SITE_URL}/ozpen-logo.png`,
+  // Google ve paylaşım önizlemeleri tabeladaki çatılı logoyu kullanır;
+  // header'daki düz ÖZPEN yazısı bilinçli olarak farklıdır.
+  logo: `${SITE_URL}/ozpen-logo-cati.png`,
+  shareImage: `${SITE_URL}/ozpen-paylasim.png`,
   sameAs: ["https://www.instagram.com/baskentozpen_winsa/"],
   foundingDate: "2000",
 };

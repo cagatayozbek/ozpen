@@ -16,7 +16,7 @@ const define = Object.fromEntries(
     .filter(([key]) => key.startsWith("REACT_APP_"))
     .map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)])
 );
-for (const key of ["REACT_APP_API_BASE", "REACT_APP_GA4_ID", "REACT_APP_ADS_PHONE_CONVERSION", "REACT_APP_META_PIXEL_ID"]) {
+for (const key of ["REACT_APP_API_BASE", "REACT_APP_GA4_ID", "REACT_APP_ADS_PHONE_CONVERSION", "REACT_APP_META_PIXEL_ID", "REACT_APP_META_DOMAIN_VERIFICATION"]) {
   define[`process.env.${key}`] ??= JSON.stringify("");
 }
 

@@ -10,7 +10,7 @@ export function businessSchema() {
     alternateName: BUSINESS.shortName,
     url: `${SITE_URL}/`,
     logo: BUSINESS.logo,
-    image: BUSINESS.logo,
+    image: BUSINESS.shareImage,
     telephone: BUSINESS.phone,
     foundingDate: BUSINESS.foundingDate,
     priceRange: "$$",
