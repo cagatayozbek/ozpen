@@ -1,12 +1,38 @@
 .site-shell {
   position: relative;
   min-height: 100vh;
+  padding-bottom: var(--cookie-bar-h, 0px);
+}
+
+html {
+  scroll-padding-bottom: calc(var(--cookie-bar-h, 0px) + 16px);
+}
+
+.product-quote {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 56px;
+}
+
+.product-quote a {
+  background: #c71920;
+  border-radius: 6px;
+  color: white;
+  font-weight: 700;
+  padding: 14px 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.product-quote a:hover,
+.product-quote a:focus-visible {
+  background: #a9141a;
 }
 
 .whatsapp-fab {
   position: fixed;
   right: 14px;
-  bottom: 14px;
+  bottom: calc(14px + var(--cookie-bar-h, 0px));
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -31,21 +57,10 @@
 @media (min-width: 900px) {
   .whatsapp-fab {
     right: 40px;
-    bottom: 40px;
+    bottom: calc(40px + var(--cookie-bar-h, 0px));
     width: 60px;
     height: 60px;
     font-size: 1.8rem;
-  }
-}
-
-/* Çerez şeridi açıkken WhatsApp butonu şeridin üstünde kalsın */
-.whatsapp-fab {
-  bottom: calc(14px + var(--cookie-bar-h, 0px));
-}
-
-@media (min-width: 900px) {
-  .whatsapp-fab {
-    bottom: calc(40px + var(--cookie-bar-h, 0px));
   }
 }
 

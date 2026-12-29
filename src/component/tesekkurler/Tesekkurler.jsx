@@ -4,6 +4,7 @@ import { WhatsApp, ArrowBack } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import "../../site/motion.js";
+import { QUOTE_PATH } from "../../site/routes";
 
 export default function Tesekkurler() {
   return (
@@ -38,6 +39,7 @@ export default function Tesekkurler() {
               />
               <Typography
                 variant="h3"
+                component="h1"
                 gutterBottom
                 sx={{ fontWeight: 800, color: "#263238" }}
               >
@@ -60,7 +62,7 @@ export default function Tesekkurler() {
                 Teklif formunda mesajınızı hazırlayın ve WhatsApp’ta gönder düğmesine basın.
               </Typography>
 
-              <Button component={Link} to="/perakende" variant="contained" sx={{ mb: 2 }}>
+              <Button component={Link} to={QUOTE_PATH} variant="contained" sx={{ mb: 2 }}>
                 Teklif Formuna Git
               </Button>
               <Button

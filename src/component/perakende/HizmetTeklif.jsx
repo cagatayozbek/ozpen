@@ -67,7 +67,7 @@ services.ev = {
     ["Birden fazla iş", "Pencere ve cam balkonu birlikte yaptıracaksanız keşifte hepsine bakılır, tek teklif hazırlanır."],
   ],
   price: "Fiyat; ölçüye, seçilen sisteme, cama ve montaj kapsamına göre değişir. Neler yapılacağını ve yaklaşık ölçüleri yazmanız ilk görüşme için yeterli. Kesin ölçü yerinde alınır.",
-  formIntro: "İlçenizi ve ne yaptırmak istediğinizi yazın. Dilerseniz WhatsApp’ta fotoğraf da ekleyin.",
+  formIntro: "İlçenizi ve ihtiyacınızı yazın. Ücretsiz keşif için sizi arayalım.",
 };
 
 const actionStyle = {

@@ -2,11 +2,10 @@ import React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { BUSINESS } from "./routes";
 
-// JavaScript gerektirmeyen sabit WhatsApp düğmesi (stiller global.css içinde).
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ inline = false }) {
   return (
     <a
-      className="whatsapp-fab"
+      className={inline ? "whatsapp-fab hero-whatsapp" : "whatsapp-fab"}
       href={`https://wa.me/${BUSINESS.whatsapp.replace("+", "")}`}
       target="_blank"
       rel="noopener noreferrer"

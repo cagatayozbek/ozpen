@@ -2,6 +2,7 @@
 // breadcrumb ve sitemap buradan üretilir.
 
 export const SITE_URL = "https://ozpenpvc.com.tr";
+export const QUOTE_PATH = "/perakende#teklif-formu";
 
 export const BUSINESS = {
   name: "Başkent Özpen PVC | Winsa",
@@ -21,6 +22,8 @@ export const BUSINESS = {
   shareImage: `${SITE_URL}/ozpen-paylasim.png`,
   sameAs: ["https://www.instagram.com/baskentozpen_winsa/"],
   foundingDate: "2000",
+  // Hafta içi; cumartesi ve pazar kapalı. Değişirse public/llms.txt de güncellenmeli.
+  weekdayHours: { opens: "08:15", closes: "18:30" },
 };
 
 const P = "Ürünler";
@@ -35,7 +38,11 @@ const product = (path, name, parent, title, description) => ({
   title,
   description,
   crumbs: [urunler, parent, [name, path]],
-  product: { name: `Winsa ${name}`, category: parent[0] },
+  product: {
+    name: `Winsa ${name}`,
+    category: parent[0],
+    service: parent === panjur ? null : parent === balkon ? "Cam Balkon" : "PVC Pencere",
+  },
 });
 
 export const routes = [

@@ -23,6 +23,8 @@ import CountUp from "react-countup";
 import { AiOutlineFieldTime } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import BusinessMap from "../../site/BusinessMap";
+import WhatsAppButton from "../../site/WhatsAppButton";
+import { BUSINESS, QUOTE_PATH } from "../../site/routes";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -36,6 +38,10 @@ export default function Home() {
   });
 
   const heroVideoRef = useRef(null);
+  const [actionsRef, actionsVisible] = useInView({
+    initialInView: true,
+    rootMargin: "-74px 0px 0px",
+  });
 
   // Hareket azaltma tercihi açıksa video oynamasın, ilk karede kalsın.
   useEffect(() => {
@@ -54,11 +60,7 @@ export default function Home() {
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
+      <main>
         <Box className="simple-hero">
           <div className="hero-background">
             <video
@@ -79,22 +81,22 @@ export default function Home() {
           <Container maxWidth="lg" className="hero-container">
             <Box className="hero-content">
               <motion.div
-                initial={{ y: 24, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
+                initial={{ y: 16 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.7 }}
               >
                 <Typography variant="h1" className="main-title">
-                  Ankara’da PVC Pencere ve Cam Balkon
+                  Ankara’da PVC Pencere ve Kapı Üreticisi
                 </Typography>
                 <Typography component="p" className="sub-title">
-                  2000’den beri Winsa profil ile PVC pencere ve kapı üretiyor,
-                  cam balkon montajı yapıyoruz.
+                  Winsa bayisi olarak İvedik’te 100 kişilik ekibimizle
+                  PVC pencere ve kapı üretiyor, cam balkon montajı yapıyoruz.
                 </Typography>
-                <Box className="hero-actions">
+                <Box className="hero-actions" ref={actionsRef}>
                   <Button
                     variant="contained"
                     component={Link}
-                    to="/perakende"
+                    to={QUOTE_PATH}
                     className="main-button hero-button-primary"
                   >
                     Ücretsiz Keşif İste
@@ -102,11 +104,12 @@ export default function Home() {
                   <Button
                     variant="contained"
                     component="a"
-                    href="tel:+903123955603"
+                    href={`tel:${BUSINESS.phone}`}
                     className="main-button hero-button-phone"
                   >
-                    0312 395 56 03
+                    {BUSINESS.phoneDisplay}
                   </Button>
+                  <WhatsAppButton inline={actionsVisible} />
                 </Box>
               </motion.div>
             </Box>
@@ -192,7 +195,7 @@ export default function Home() {
                 <Button
                   variant="contained"
                   component={Link}
-                  to="/iletisim"
+                  to={QUOTE_PATH}
                   className="brand-film-button"
                 >
                   Keşif İçin İletişime Geç
@@ -223,8 +226,8 @@ export default function Home() {
         <Box sx={{ py: 6, backgroundColor: "#f5f5f5" }} ref={statsRef}>
           <Container maxWidth="lg">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={statsInView ? { opacity: 1, y: 0 } : {}}
+              initial={{ y: 20 }}
+              animate={statsInView ? { y: 0 } : {}}
               transition={{ duration: 0.8 }}
             >
               <Grid
@@ -255,9 +258,7 @@ export default function Home() {
                           fontSize: { xs: "2rem", md: "2.5rem" },
                         }}
                       >
-                        {statsInView && (
-                          <CountUp end={stat.number} duration={2.5} />
-                        )}
+                        {statsInView ? <CountUp end={stat.number} duration={2.5} /> : stat.number}
                         {stat.suffix}
                       </Typography>
                       <Typography
@@ -279,8 +280,8 @@ export default function Home() {
 
         <Container maxWidth="lg" ref={ref}>
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            initial={{ y: 20 }}
+            animate={inView ? { y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
             <Box sx={{ py: 8, textAlign: "center" }}>
@@ -295,7 +296,7 @@ export default function Home() {
             </Box>
           </motion.div>
         </Container>
-      </motion.div>
+      </main>
     </>
   );
 }

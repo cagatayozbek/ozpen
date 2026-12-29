@@ -272,7 +272,7 @@
   background: #ffe7ed !important;
 }
 
-.mobile-cta,
+.mobile-call,
 .mobile-menu-button {
   display: none !important;
 }
@@ -484,28 +484,26 @@ a:focus-visible {
     display: none;
   }
 
-.mobile-cta {
+  .mobile-call {
     background: #d71920 !important;
-    box-shadow: 0 8px 18px rgba(215, 25, 32, 0.2) !important;
     color: #fff !important;
     display: inline-flex !important;
-    font-size: 0.72rem !important;
     margin-left: auto !important;
-    min-height: 38px;
-    padding: 7px 12px !important;
+    flex: 0 0 auto;
+    height: 44px;
+    width: 44px;
   }
 
-  .mobile-cta:hover {
+  .mobile-call:hover {
     background: #b9141b !important;
-    box-shadow: 0 10px 22px rgba(215, 25, 32, 0.28) !important;
   }
 
   .mobile-menu-button {
     color: #20242c !important;
     display: inline-flex !important;
     flex: 0 0 auto;
-    height: 42px;
-    width: 42px;
+    height: 44px;
+    width: 44px;
   }
 }
 
@@ -520,12 +518,6 @@ a:focus-visible {
     height: 20px;
   }
 
-  .mobile-cta {
-    font-size: 0.68rem !important;
-    min-height: 36px;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
 }
 
 /* Ana sayfada, videonun üstündeyken: şeffaf header, beyaz logo */
@@ -564,7 +556,6 @@ a:focus-visible {
   color: #fff !important;
 }
 
-.site-header-overlay .primary-cta,
-.site-header-overlay .mobile-cta {
+.site-header-overlay .primary-cta {
   box-shadow: none !important;
 }

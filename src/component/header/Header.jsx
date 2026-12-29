@@ -26,6 +26,7 @@ import "../../site/motion.js";
 import logoDark from "./logo-siyah.png";
 import logoLight from "./logo-beyaz.png";
 import "./Header.css";
+import { BUSINESS, QUOTE_PATH } from "../../site/routes";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -218,7 +219,7 @@ export default function Header() {
         <Button
           fullWidth
           component={Link}
-          to="/perakende"
+          to={QUOTE_PATH}
           variant="contained"
           className="primary-cta"
           onClick={() => setMobileOpen(false)}
@@ -228,10 +229,10 @@ export default function Header() {
         <Box className="mobile-drawer-contact">
           <Button
             startIcon={<Phone />}
-            href="tel:+903123955603"
+            href={`tel:${BUSINESS.phone}`}
             className="phone-link mobile-phone-link"
           >
-            0312 395 56 03
+            {BUSINESS.phoneDisplay}
           </Button>
           <IconButton
             href="https://www.instagram.com/baskentozpen_winsa/"
@@ -368,7 +369,7 @@ export default function Header() {
             <Box className="desktop-actions">
               <Button
                 component={Link}
-                to="/perakende"
+                to={QUOTE_PATH}
                 variant="contained"
                 className="primary-cta"
               >
@@ -376,10 +377,10 @@ export default function Header() {
               </Button>
               <Button
                 startIcon={<Phone />}
-                href="tel:+903123955603"
+                href={`tel:${BUSINESS.phone}`}
                 className="phone-link"
               >
-                0312 395 56 03
+                {BUSINESS.phoneDisplay}
               </Button>
               <IconButton
                 href="https://www.instagram.com/baskentozpen_winsa/"
@@ -392,16 +393,14 @@ export default function Header() {
               </IconButton>
             </Box>
 
-            {/* Mobile Free Discovery Button */}
-            <Button
-              component={Link}
-              to="/perakende"
-              variant="contained"
-              size="small"
-              className="mobile-cta"
+            <IconButton
+              href={`tel:${BUSINESS.phone}`}
+              className="mobile-call"
+              aria-label={`Bizi arayın: ${BUSINESS.phoneDisplay}`}
+              title={BUSINESS.phoneDisplay}
             >
-              Ücretsiz Keşif
-            </Button>
+              <Phone aria-hidden="true" />
+            </IconButton>
 
             {/* Mobile Menu Button */}
             <IconButton

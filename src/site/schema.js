@@ -29,8 +29,7 @@ export function businessSchema() {
       { "@type": "ContactPoint", telephone: BUSINESS.whatsapp, contactType: "sales", availableLanguage: "tr", description: "WhatsApp" },
     ],
     openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "17:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], ...BUSINESS.weekdayHours },
     ],
     brand: { "@type": "Brand", name: "Winsa" },
     sameAs: BUSINESS.sameAs,
@@ -67,13 +66,17 @@ export function pageSchema(route) {
     });
   }
 
+  // Product değil Service: Google, Product için fiyat (offers) ya da sitede
+  // toplanmış yorum/puan ister. Fiyat ölçüye göre verildiği için ikisi de yok.
   if (route.product) {
     graph.push({
-      "@type": "Product",
+      "@type": "Service",
       "@id": `${url}#urun`,
       name: route.product.name,
-      category: route.product.category,
+      serviceType: route.product.category,
       brand: { "@type": "Brand", name: "Winsa" },
+      provider: { "@id": businessId },
+      areaServed: { "@type": "City", name: "Ankara" },
       description: route.description,
       url,
     });

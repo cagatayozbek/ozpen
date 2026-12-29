@@ -23,6 +23,10 @@ setServerPath(path);
 const canonical = `${SITE_URL}${route.canonical ?? route.path}`;
 const ogImage = route.image ?? BUSINESS.shareImage;
 const schema = route.noindex ? null : pageSchema(route);
+const product = route.product;
+const productQuote = product?.service
+  ? `/perakende?model=${path.split("/").pop()}#teklif-formu`
+  : product && `https://wa.me/${BUSINESS.whatsapp.slice(1)}?text=${encodeURIComponent(`Merhaba, ${product.name} için teklif almak istiyorum.`)}`;
 // Meta Business Manager > Marka güvenliği > Alan adları ekranının verdiği doğrulama kodu.
 const metaDomainVerification = /^[a-z0-9]{20,40}$/.test(process.env.REACT_APP_META_DOMAIN_VERIFICATION || "") ? process.env.REACT_APP_META_DOMAIN_VERIFICATION : "";
 ---
@@ -61,9 +65,16 @@ const metaDomainVerification = /^[a-z0-9]{20,40}$/.test(process.env.REACT_APP_ME
     <div class="site-shell">
       <Header client:load />
       <slot />
+      {product && (
+        <div class="product-quote">
+          <a href={productQuote} target={product.service ? undefined : "_blank"} rel={product.service ? undefined : "noopener noreferrer"}>
+            {product.name} için {product.service ? "teklif al" : "WhatsApp’tan teklif al"}
+          </a>
+        </div>
+      )}
       <Footer />
       <Measurement client:only="react" />
-      <WhatsAppButton />
+      {path !== "/" && <WhatsAppButton />}
     </div>
   </body>
 </html>

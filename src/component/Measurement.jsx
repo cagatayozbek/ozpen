@@ -49,7 +49,7 @@ export default function Measurement() {
     { key: "ads", title: "Pazarlama çerezleri", text: "Reklamlarımızın performansını ölçmek için kullanılır. (Google Ads, Meta)", checked: ads, set: setAds },
   ];
 
-  // Şerit açıkken WhatsApp butonunu şeridin üstüne kaydır
+  // Şerit yüksekliği ana sayfa ve sabit WhatsApp düğmesi için ortak.
   const barRef = useRef(null);
   const showBar = !choice.chosen && !open;
   useEffect(() => {
@@ -70,7 +70,7 @@ export default function Measurement() {
             <Typography variant="body2" sx={{ flex: 1, color: "#4a505c", fontSize: { xs: "0.82rem", md: "0.9rem" }, lineHeight: 1.5 }}>
               Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. Detaylı bilgi için <Link to="/gizlilik" style={{ color: "#20242c", fontWeight: 600 }}>Gizlilik Politikamızı</Link> inceleyebilirsiniz.
             </Typography>
-            <Box sx={{ display: "flex", gap: 1, flexShrink: 0, flexWrap: { xs: "wrap", sm: "nowrap" } }}>
+            <Box sx={{ display: "flex", gap: 1, flexShrink: 0, flexWrap: { xs: "wrap", sm: "nowrap" }, "& button": { whiteSpace: "normal", minHeight: 44 } }}>
               <Button onClick={openPrefs} sx={{ ...btn.text, ...btn.compact, order: { xs: 3, md: 0 }, flex: { xs: "1 1 100%", sm: "0 0 auto" } }}>Çerez Ayarları</Button>
               <Button onClick={necessaryOnly} variant="contained" disableElevation sx={{ ...btn.choice, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" }, minWidth: { sm: 210 } }}>Sadece Gerekli Olanlar</Button>
               <Button onClick={acceptAll} variant="contained" disableElevation sx={{ ...btn.choice, ...btn.compact, flex: { xs: 1, sm: "0 0 auto" }, minWidth: { sm: 210 } }}>Tümünü Kabul Et</Button>

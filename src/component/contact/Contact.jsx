@@ -1,8 +1,7 @@
 import React from "react";
 import hero from "../../assets/ozpen-on.jpeg";
 import "./Contact.css";
-import { motion } from "framer-motion";
-import "../../site/motion.js";
+import { BUSINESS } from "../../site/routes";
 import {
   Container,
   Grid2 as Grid,
@@ -14,7 +13,7 @@ import {
 } from "@mui/material";
 import {
   FaEnvelope,
-  FaFax,
+  FaClock,
   FaLocationDot,
   FaPhone,
   FaWhatsapp,
@@ -28,22 +27,21 @@ export default function Contact() {
     {
       icon: FaLocationDot,
       title: "Adres",
-      content:
-        "İVOKSAN, İvedik OSB, 1332. Sk. No:84-86, 06374 Yenimahalle/Ankara",
+      content: `${BUSINESS.streetAddress}, ${BUSINESS.postalCode} ${BUSINESS.locality}/${BUSINESS.region}`,
       link: MAP_DIRECTIONS_URL,
       color: "#d71920",
     },
     {
       icon: FaPhone,
       title: "Telefon",
-      content: "0312 395 56 03",
-      link: "tel:+903123955603",
+      content: BUSINESS.phoneDisplay,
+      link: `tel:${BUSINESS.phone}`,
       color: "#28a745",
     },
     {
-      icon: FaFax,
-      title: "Fax",
-      content: "0312 395 46 72",
+      icon: FaClock,
+      title: "Çalışma Saatleri",
+      content: <>Hafta içi {BUSINESS.weekdayHours.opens}–{BUSINESS.weekdayHours.closes}<br />Hafta sonu kapalı</>,
       link: null,
       color: "#6c757d",
     },
@@ -72,54 +70,15 @@ export default function Contact() {
   ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Hero hero={hero} title="Bize Ulaşın" isBright={true} />
+    <main>
+      <Hero hero={hero} title="Bize Ulaşın" as="h1" isBright height="clamp(160px, 28vh, 280px)" />
 
-      <Container maxWidth="lg" sx={{ py: 8 }}>
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-        >
-          <Box sx={{ textAlign: "center", mb: 6 }}>
-            <Typography
-              variant="h3"
-              component="h1"
-              sx={{
-                fontWeight: 600,
-                color: "#1a1a1a",
-                mb: 2,
-                fontSize: { xs: "2rem", md: "2.5rem" },
-              }}
-            >
-              Bize Ulaşın
-            </Typography>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                color: "#666",
-                maxWidth: "600px",
-                mx: "auto",
-                fontSize: "1.1rem",
-              }}
-            >
-              Ürün ve hizmetlerimiz hakkında detaylı bilgi için bize ulaşabilir,
-              en kısa sürede geri bildirim sağlayabilirsiniz.
-            </Typography>
-          </Box>
-
+      <Container maxWidth="lg" sx={{ py: 4 }}>
+        <Box>
           <Grid container spacing={3} sx={{ mb: 6 }}>
             {contactInfo.map((item, index) => (
               <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
-                <motion.div
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
-                >
+                <Box sx={{ height: "100%" }}>
                   <Card
                     sx={{
                       height: "100%",
@@ -153,7 +112,7 @@ export default function Contact() {
                       >
                         <item.icon size={24} style={{ color: item.color }} />
                       </Box>
-                      <Typography variant="h6" sx={{ mb: 1, fontWeight: 600 }}>
+                      <Typography variant="h6" component="h2" sx={{ mb: 1, fontWeight: 600 }}>
                         {item.title}
                       </Typography>
                       {item.link ? (
@@ -162,11 +121,17 @@ export default function Contact() {
                           href={item.link}
                           sx={{
                             color: "#666",
-                            textDecoration: "none",
+                            textDecoration: "underline",
+                            textUnderlineOffset: "3px",
                             "&:hover": { color: item.color },
                           }}
                         >
                           {item.content}
+                          {item.link === MAP_DIRECTIONS_URL && (
+                            <Box component="span" sx={{ display: "block", mt: 1, fontWeight: 600, color: "#b71920" }}>
+                              Yol tarifi al
+                            </Box>
+                          )}
                         </Typography>
                       ) : (
                         <Typography sx={{ color: "#666" }}>
@@ -175,14 +140,15 @@ export default function Contact() {
                       )}
                     </CardContent>
                   </Card>
-                </motion.div>
+                </Box>
               </Grid>
             ))}
           </Grid>
 
-          <Box sx={{ mb: 6 }}>
+          <Box sx={{ mb: 4 }}>
             <Typography
               variant="h4"
+              component="h2"
               sx={{
                 textAlign: "center",
                 mb: 4,
@@ -195,11 +161,7 @@ export default function Contact() {
             <Grid container spacing={2} justifyContent="center">
               {socialLinks.map((item, index) => (
                 <Grid size={{ xs: 6, sm: 3 }} key={index}>
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 + index * 0.1, duration: 0.5 }}
-                  >
+                  <Box>
                     <Button
                       variant="contained"
                       href={item.link}
@@ -218,21 +180,16 @@ export default function Contact() {
                     >
                       {item.title}
                     </Button>
-                  </motion.div>
+                  </Box>
                 </Grid>
               ))}
             </Grid>
           </Box>
 
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.5 }}
-          >
-            <BusinessMap rounded />
-          </motion.div>
-        </motion.div>
+          <BusinessMap rounded />
+          <Typography sx={{ mt: 2, color: "#666" }}>Faks 0312 395 46 72</Typography>
+        </Box>
       </Container>
-    </motion.div>
+    </main>
   );
 }

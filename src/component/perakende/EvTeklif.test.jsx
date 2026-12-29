@@ -7,15 +7,38 @@ import { trackSavedLead } from "../../lib/measurement";
 vi.mock("../../lib/leads", async () => ({ ...(await vi.importActual("../../lib/leads")), saveLead: vi.fn() }));
 vi.mock("../../lib/measurement", () => ({ readConsent: () => ({analytics:false, ads:false}), campaignSource: () => ({}), trackSavedLead: vi.fn() }));
 const id = "abcdef0123456789abcdef0123456789";
-function setup() {
+function setup(service = "Cam Balkon") {
   render(<MemoryRouter><HizmetTeklif type="ev" /></MemoryRouter>);
   fireEvent.change(screen.getByLabelText(/Adınız Soyadınız/), { target: { value: "Örnek Müşteri" } });
   fireEvent.change(screen.getByLabelText(/Telefon Numaranız/), { target: { value: "05550000000" } });
   fireEvent.change(screen.getByLabelText(/Adresiniz/), { target: { value: "Çankaya / Örnek" } });
-  fireEvent.change(screen.getByLabelText(/Hangi Hizmeti/), { target: { value: "Cam Balkon" } });
+  if (service) fireEvent.change(screen.getByLabelText(/Hangi Hizmeti/), { target: { value: service } });
   fireEvent.click(screen.getByRole("checkbox"));
 }
 beforeEach(() => vi.clearAllMocks());
+afterEach(() => window.history.replaceState(null, "", "/"));
+
+test("a catalog quote preserves the model and the customer's note", async () => {
+  window.history.replaceState(null, "", "/perakende?model=revotech-gold#teklif-formu");
+  saveLead.mockResolvedValue({ success: true, id });
+  setup(null);
+  expect(screen.getByLabelText(/Hangi Hizmeti/)).toHaveValue("PVC Pencere");
+  fireEvent.change(screen.getByLabelText(/Notunuz/), { target: { value: "İki pencere" } });
+  fireEvent.submit(screen.getByRole("form"));
+  await screen.findByRole("status");
+  expect(saveLead).toHaveBeenCalledWith(expect.objectContaining({
+    service: "PVC Pencere", note: "Model: Winsa Revotech Gold\nİki pencere",
+  }));
+});
+
+test("a door request ignores an unknown model in the URL", async () => {
+  window.history.replaceState(null, "", "/perakende?model=unknown");
+  saveLead.mockResolvedValue({ success: true, id });
+  setup("PVC Kapı");
+  fireEvent.submit(screen.getByRole("form"));
+  await screen.findByRole("status");
+  expect(saveLead).toHaveBeenCalledWith(expect.objectContaining({ service: "PVC Kapı", note: "" }));
+});
 
 test("shows success and measures only after the server confirms a stored lead", async () => {
   let resolve;

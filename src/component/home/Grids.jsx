@@ -36,7 +36,7 @@ export default function Grids({ deneyimYili }) {
   });
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: {
@@ -46,7 +46,7 @@ export default function Grids({ deneyimYili }) {
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 20 },
     visible: {
       y: 0,
       opacity: 1,

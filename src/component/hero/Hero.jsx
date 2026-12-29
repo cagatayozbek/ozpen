@@ -1,7 +1,7 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
 
-export default function Hero({ hero, title, isBright, as }) {
+export default function Hero({ hero, title, isBright, as, height = "55vh" }) {
   const imageBrightness = isBright ? "brightness(0.62)" : "brightness(0.9)";
   const overlayBackground = isBright
     ? "linear-gradient(180deg, rgba(7, 12, 24, 0.58), rgba(7, 12, 24, 0.5))"
@@ -11,7 +11,7 @@ export default function Hero({ hero, title, isBright, as }) {
     <>
       <Card
         className="text-white"
-        style={{ height: "55vh", overflow: "hidden", border: "none" }}
+        style={{ height, overflow: "hidden", border: "none" }}
       >
         <Card.Img
           src={hero}
