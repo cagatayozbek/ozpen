@@ -57,7 +57,7 @@ export const routes = [
     path: "/ankara-pvc-pencere",
     title: "Ankara PVC Pencere Değişimi ve Teklif | Başkent Özpen PVC",
     description:
-      "Ankara'da PVC pencere ve kapı yenileme: profil serisi, cam seçimi, açılım ve montaj kapsamı. Yaklaşık ölçünüzü gönderin, kesin fiyat için yerinde ölçü alalım.",
+      "Ankara'da PVC pencere ve kapı yenileme. Ücretsiz keşif için başvurun. Pencerelerinizi yerinde ölçüp fiyat teklifi veriyoruz.",
     crumbs: [["PVC Pencere", "/ankara-pvc-pencere"]],
     priority: 0.9,
   },
@@ -65,7 +65,7 @@ export const routes = [
     path: "/ankara-cam-balkon",
     title: "Ankara Cam Balkon: Katlanır ve Sürme | Başkent Özpen PVC",
     description:
-      "Ankara'da katlanır ve sürme cam balkon sistemleri. Balkon ölçüsü, cam tipi ve sistem seçimine göre teklif; fotoğrafla başlayıp yerinde ölçüyle netleştiriyoruz.",
+      "Ankara'da katlanır ve sürme cam balkon sistemleri. Yaklaşık ölçülerle tahmini fiyat alın. Kesin fiyat için balkonunuzu yerinde ölçüyoruz.",
     crumbs: [["Cam Balkon", "/ankara-cam-balkon"]],
     priority: 0.9,
   },

@@ -52,6 +52,25 @@ function metaTrack(name, parameters = {}, options) {
   window.fbq("trackSingle", metaPixelId, name, parameters, options);
 }
 
+// Yalnızca adreste o an bulunan, izin verilmiş ve biçimi doğru kampanya alanları.
+function currentCampaign(consent) {
+  const keys = [...(consent.analytics ? ["utm_source", "utm_medium", "utm_campaign", "utm_id"] : []), ...(consent.ads ? ["gclid", "gbraid", "wbraid"] : [])];
+  const params = new URLSearchParams(window.location.search);
+  const current = {};
+  for (const key of keys) {
+    const value = params.get(key);
+    if (value && new RegExp(`^[a-zA-Z0-9_.-]{1,${key.startsWith("utm_") ? 100 : 200}}$`).test(value)) current[key] = value;
+  }
+  return current;
+}
+
+// GA4 reklam tıklamasını page_location içindeki gclid/utm ile eşleştirir; bunlar
+// silinirse Ads'e aktarılan dönüşümler reklama bağlanamaz. Diğer sorgu alanları gitmez.
+function measuredUrl(consent) {
+  const query = new URLSearchParams(currentCampaign(consent)).toString();
+  return window.location.origin + safePagePath() + (query ? `?${query}` : "");
+}
+
 export function applyConsent(consent) {
   const analytics = consent.analytics === true;
   const ads = consent.ads === true;
@@ -75,7 +94,7 @@ export function applyConsent(consent) {
   }
   if (tagReady) {
     gtag("consent", "update", { analytics_storage: analytics ? "granted" : "denied", ad_storage: ads ? "granted" : "denied", ad_user_data: ads ? "granted" : "denied", ad_personalization: "denied" });
-    const cleanUrl = window.location.origin + safePagePath();
+    const cleanUrl = measuredUrl({ analytics, ads });
     if (gaId && analytics) gtag("config", gaId, { send_page_view: false, page_location: cleanUrl, page_referrer: "", allow_google_signals: false, allow_ad_personalization_signals: false });
     if (adsTarget && ads) gtag("config", adsTarget.split("/")[0], { send_page_view: false, page_location: cleanUrl, page_referrer: "", allow_ad_personalization_signals: false });
   }
@@ -106,12 +125,7 @@ export function campaignSource() {
   if (!keys.length) return {};
   let source = {};
   try { source = JSON.parse(sessionStorage.getItem(SOURCE_KEY) || "{}"); } catch {}
-  const params = new URLSearchParams(window.location.search);
-  const current = {};
-  for (const key of keys) {
-    const value = params.get(key);
-    if (value && new RegExp(`^[a-zA-Z0-9_.-]{1,${key.startsWith("utm_") ? 100 : 200}}$`).test(value)) current[key] = value;
-  }
+  const current = currentCampaign(consent);
   // A new campaign replaces the old one instead of mixing different visits.
   if (Object.keys(current).length) source = current;
   const safe = Object.fromEntries(keys.filter((key) => typeof source[key] === "string" && /^[a-zA-Z0-9_.-]{1,200}$/.test(source[key])).map((key) => [key, source[key]]));
@@ -128,7 +142,7 @@ export function pageService() {
 function safeEvent(name, parameters = {}) {
   const path = safePagePath();
   const service = ["PVC Pencere", "PVC Kapı", "Cam Balkon", "Hepsi"].includes(parameters.service) ? parameters.service : pageService();
-  return { service, page_path: path, page_location: window.location.origin + path, page_referrer: "", page_title: "Özpen PVC", ...(name === "generate_lead" && /^[a-f0-9]{32}$/.test(parameters.lead_id || "") ? { lead_id: parameters.lead_id } : {}) };
+  return { service, page_path: path, page_location: measuredUrl(readConsent()), page_referrer: "", page_title: "Özpen PVC", ...(name === "generate_lead" && /^[a-f0-9]{32}$/.test(parameters.lead_id || "") ? { lead_id: parameters.lead_id } : {}) };
 }
 
 export function trackPageView() {
