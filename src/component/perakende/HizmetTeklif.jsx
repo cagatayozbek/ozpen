@@ -6,6 +6,14 @@ import TeklifFormu from "./TeklifFormu";
 import tesis from "../../assets/ozpen-on.jpeg";
 import balkon from "../urunler/sistemler/detay/assets/vela-bg.jpg";
 import pencere from "../urunler/sistemler/detay/assets/dorado-bg.jpg";
+import isKamyon from "./assets/is-pvc-kamyon.webp";
+import isTeslimat from "./assets/is-pvc-teslimat.webp";
+import isBeyaz from "./assets/is-pvc-beyaz.webp";
+import isAntrasit from "./assets/is-pvc-antrasit.webp";
+import isApartman from "./assets/is-pvc-apartman.webp";
+import isBalkonSiyah from "./assets/is-balkon-siyah.webp";
+import isBalkonKose from "./assets/is-balkon-kose.webp";
+import isBalkonManzara from "./assets/is-balkon-manzara.webp";
 
 const services = {
   pvc: {
@@ -27,6 +35,14 @@ const services = {
     ],
     price: "Keşif ücretsiz. Pencerelerinizi yerinde ölçüp fiyat teklifi veriyoruz. Fiyat; pencere sayısına ve ölçüsüne, seçtiğiniz Winsa serisine, cama ve açılan kanat sayısına göre değişir.",
     formIntro: "Ücretsiz keşif için ilçenizi ve kaç pencerenin değişeceğini yazın. Dilerseniz WhatsApp’ta mevcut pencerelerin fotoğrafını da ekleyin.",
+    wideJob: [isKamyon, "PVC pencere yüklü Başkent Özpen kamyonu şantiyede"],
+    jobs: [
+      [isBeyaz, "Beyaz PVC pencere takılan dört katlı apartman"],
+      [isAntrasit, "Koyu renk PVC pencere ve balkon kapısı takılan apartman"],
+      [isApartman, "Kırmızı cepheli apartmanda yeni takılmış PVC pencereler"],
+      [isTeslimat, "Özpen kamyonetinde montaja hazır PVC pencereler"],
+    ],
+    jobRatio: "4 / 5",
   },
   balkon: {
     service: "Cam Balkon",
@@ -47,6 +63,12 @@ const services = {
     ],
     price: "Cam balkonun m² fiyatı; sisteme, cama ve balkonun şekline göre değişir. Yaklaşık genişliği ve yüksekliği yazarsanız tahmini fiyat veririz. Kesin fiyat için ücretsiz keşifte yerinde ölçü alıyoruz.",
     formIntro: "Ücretsiz keşif için ilçenizi ve balkonunuzun yaklaşık ölçülerini yazın. Fotoğrafınızı WhatsApp’ta mesaja ekleyebilirsiniz.",
+    jobs: [
+      [isBalkonSiyah, "Siyah profilli cam balkonun içeriden görünümü"],
+      [isBalkonKose, "Köşe balkona takılan cam balkon"],
+      [isBalkonManzara, "Dağ manzaralı balkonda cam balkon panelleri"],
+    ],
+    jobRatio: "3 / 4",
   },
 };
 
@@ -124,6 +146,23 @@ export default function HizmetTeklif({ type }) {
             <TeklifFormu key={type} initialService={content.formService ?? content.service} introduction={content.formIntro} />
           </Grid>
         </Grid>
+        {content.jobs && (
+          <Box component="section" aria-labelledby="yaptigimiz-isler" sx={{ borderTop: "1px solid #ddd", pt: { xs: 4, md: 6 }, pb: 7 }}>
+            <Typography id="yaptigimiz-isler" component="h2" sx={{ fontSize: 27, fontWeight: 650, mb: 3 }}>Yaptığımız işlerden</Typography>
+            <Grid container spacing={{ xs: 2, md: 3 }}>
+              {content.wideJob && (
+                <Grid size={12}>
+                  <Box component="img" src={content.wideJob[0]} alt={content.wideJob[1]} loading="lazy" decoding="async" sx={{ display: "block", width: "100%", aspectRatio: { xs: "3 / 2", md: "21 / 9" }, objectFit: "cover", objectPosition: "left bottom" }} />
+                </Grid>
+              )}
+              {content.jobs.map(([src, alt], index) => (
+                <Grid key={src} size={{ xs: index === 0 && content.jobs.length % 2 ? 12 : 6, md: 12 / content.jobs.length }}>
+                  <Box component="img" src={src} alt={alt} loading="lazy" decoding="async" sx={{ display: "block", width: "100%", aspectRatio: content.jobRatio, objectFit: "cover" }} />
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+        )}
         <Box sx={{ borderTop: "1px solid #ddd", py: 4, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
           <Box>
             <Typography sx={{ fontWeight: 700 }}>Başkent Özpen PVC</Typography>
