@@ -78,6 +78,22 @@ test("with both permissions one phone click sends one Ads conversion and one fir
   expect(commands().filter(([,name]) => name === "generate_lead")).toHaveLength(1);
 });
 
+test("GA4 page_location keeps only permitted campaign fields so Ads clicks can be attributed", async () => {
+  const locations = () => commands().filter(([type,name]) => (type === "config" && name === "G-TEST123") || (type === "event" && ["page_view","generate_lead"].includes(name))).map((c) => new URL(c[2].page_location));
+  const m = await import("./measurement");
+  m.saveConsent({analytics:true,ads:true});
+  m.trackPageView();
+  m.trackSavedLead("e".repeat(32),"PVC Pencere");
+  expect(locations()).toHaveLength(3);
+  for (const url of locations()) {
+    expect(url.pathname).toBe("/ankara-pvc-pencere");
+    expect(Object.fromEntries(url.searchParams)).toEqual({utm_source:"google",utm_medium:"cpc",gclid:"sample"});
+  }
+  window.dataLayer.length = 0;
+  m.saveConsent({analytics:true,ads:false});
+  expect(Object.fromEntries(locations()[0].searchParams)).toEqual({utm_source:"google",utm_medium:"cpc"});
+});
+
 describe("Meta Pixel", () => {
   beforeEach(() => { process.env.REACT_APP_META_PIXEL_ID = "1234567890123"; delete window.fbq; delete window._fbq; document.querySelectorAll('script[src*="fbevents"]').forEach((s) => s.remove()); });
   afterEach(() => { delete process.env.REACT_APP_META_PIXEL_ID; });
