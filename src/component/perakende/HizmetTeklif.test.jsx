@@ -33,3 +33,9 @@ test("switching service routes resets the form", () => {
   expect(screen.getByLabelText(/Hangi Hizmeti/)).toHaveValue("Cam Balkon");
   expect(screen.getByLabelText(/Adınız Soyadınız/)).toHaveValue("");
 });
+
+test.each([["pvc", 5], ["balkon", 3], ["ev", 0]])("%s page shows its own job photos", (type, count) => {
+  render(<MemoryRouter><HizmetTeklif type={type} /></MemoryRouter>);
+  const section = screen.queryByRole("region", {name:"Yaptığımız işlerden"});
+  expect(section?.querySelectorAll("img[alt]:not([alt=''])").length ?? 0).toBe(count);
+});
